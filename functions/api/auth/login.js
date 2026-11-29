@@ -10,7 +10,7 @@ export async function onRequestPost({ request, env }) {
   if (typeof body.email !== "string" || body.email.length > 254 || typeof body.password !== "string" || body.password.length < 8 || body.password.length > 256) {
     return json({ error: "Enter a valid email and password." }, 400);
   }
-  const url = (env.SUPABASE_URL || "").replace(/\/$/, "");
+  const url = (env.SUPABASE_URL || "").replace(/\/rest\/v1\/?$/, "").replace(/\/$/, "");
   const key = env.SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) return json({ error: "Authentication service is not configured." }, 503);
   const response = await fetch(`${url}/auth/v1/token?grant_type=password`, {
