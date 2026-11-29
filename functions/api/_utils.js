@@ -47,7 +47,7 @@ function readCookie(request) {
 }
 function config(env) {
   if (!env.SUPABASE_URL || !env.SUPABASE_PUBLISHABLE_KEY) throw new Error("Server configuration is incomplete.");
-  return { url: env.SUPABASE_URL.replace(/\/$/, ""), key: env.SUPABASE_PUBLISHABLE_KEY };
+  return { url: env.SUPABASE_URL.replace(/\/rest\/v1\/?$/, "").replace(/\/$/, ""), key: env.SUPABASE_PUBLISHABLE_KEY };
 }
 async function authFetch(url, key, token) {
   return fetch(url, { headers: { apikey: key, Authorization: `Bearer ${token}` } });
