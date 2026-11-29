@@ -5,7 +5,7 @@ Target: premium, accessible, maintainable corporate digital platform. Security t
 ## Phase 1 — Foundation & Security
 - [ ] Cloudflare Pages environment variables and server-only secret configured
 - [ ] Auth, session, password recovery, email verification reviewed
-- [ ] RLS verified on all exposed tables
+- [x] RLS enabled on all public tables (verification still required for behavior)
 - [ ] Server-side authorization for privileged actions
 - [ ] Customer and admin roles separated
 - [ ] Brand/company data boundaries verified
@@ -13,6 +13,7 @@ Target: premium, accessible, maintainable corporate digital platform. Security t
 - [ ] Security headers, CSP and origin/CSRF controls reviewed
 - [ ] Secret scanning; keys never in browser or Git
 - [ ] Security Advisor and access tests run
+- [x] Optimized product_reviews owner policy and FK indexes (2026-11-29)
 
 ## Phase 2 — Premium Frontend
 - [x] Homepage brand order: Ruhama Technology, LAZEEZ Food, Rifa Aiman's Attire, WAHA AGRI
