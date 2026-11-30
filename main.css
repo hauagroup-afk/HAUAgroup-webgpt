@@ -37,3 +37,35 @@
 .card.agri .branch-name-placeholder{color:#d5efb8;text-shadow:0 0 24px #82bd5755}
 @media(max-width:600px){.branch-name-placeholder{font-size:20px;letter-spacing:.14em}.branch-name-placeholder span{letter-spacing:.2em}.topbar{gap:7px}.nav{padding:2px 0 4px}.language-wrap{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* HAUA GROUP — final premium responsive polish */
+.topbar{min-height:76px;border-bottom-color:#caa45544;box-shadow:0 8px 32px #0008}
+.brandmark img{width:68px;height:58px}
+.nav a{font-size:10px;letter-spacing:.09em;text-transform:uppercase}
+.header-cta{background:linear-gradient(120deg,#211606,#080604);box-shadow:inset 0 0 0 1px #c99b4350;transition:all .25s}
+.header-cta:hover{transform:translateY(-1px);box-shadow:0 0 24px #d8b45b35}
+.brand-universe{position:relative}
+.brand-universe:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0,#d5a54a12,transparent 55%);pointer-events:none}
+.cards{position:relative;z-index:1}
+.card{border-color:#c69b4a55;box-shadow:0 16px 35px #000b,inset 0 1px 0 #f5d99410}
+.card:hover{transform:translateY(-7px);box-shadow:0 22px 45px #000c,0 0 30px #c89b4326}
+.card-art{height:170px}
+.branch-card-logo{height:135px;width:88%;transition:transform .35s,filter .35s}
+.card:hover .branch-card-logo{transform:scale(1.045);filter:drop-shadow(0 8px 22px #d8b45b30)}
+.brand-card-copy h3{letter-spacing:.04em}
+.enter{font-weight:600}
+.about-section{border-top-color:#d8b45b66}
+.footer{flex-wrap:wrap;border-top-color:#d8b45b66}
+.footer-nav a{transition:color .2s}.footer-nav a:hover{color:#f3d68b}
+.branch-hero{padding:clamp(32px,6vw,80px);text-align:center;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 0,#9b69282e,transparent 65%),linear-gradient(135deg,#080604,#14100a);border:1px solid #c99b4340;border-radius:18px;margin:24px clamp(18px,5vw,70px)}
+.branch-hero img{width:min(240px,70vw);height:170px;object-fit:contain;margin-bottom:18px;filter:drop-shadow(0 8px 22px #0008)}
+.branch-hero h1{font:clamp(30px,5vw,54px) Georgia,serif;color:#f1d58e;margin:8px 0}
+.branch-hero p{max-width:700px;color:#cfc3ad;line-height:1.8}
+.tabs{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px}
+.tabs button{border:1px solid #c99b4355;background:#100b05;color:#d6c7a9;border-radius:30px;padding:12px 20px;cursor:pointer;transition:.2s}
+.tabs button.active,.tabs button:hover{background:linear-gradient(120deg,#c89b3c,#f5dc94);color:#100b05;border-color:#f3d68b}
+.panel{max-width:1100px;margin:0 auto 40px;padding:clamp(20px,4vw,42px);border:1px solid #c99b4340;border-radius:16px;background:linear-gradient(145deg,#151008,#070605);color:#eee2cc;min-height:150px}
+.panel h3{color:#e8c979;font-family:Georgia,serif;font-size:25px}
+@media(max-width:1000px){.topbar{flex-wrap:wrap;justify-content:center}.nav{flex-wrap:wrap;justify-content:center}.brandmark{margin-right:auto}.header-cta{margin-left:auto}}
+@media(max-width:600px){.topbar{padding:10px 14px;gap:10px}.brandmark img{width:48px;height:46px}.brandmark-copy strong{font-size:13px}.brandmark-copy small{font-size:9px}.nav{width:100%;gap:12px;overflow:visible}.nav a{font-size:9px}.header-cta{font-size:10px;padding:9px 13px;margin:0 auto}.card-art{height:125px}.branch-card-logo{height:100px;width:92%}.branch-hero{margin:15px 12px;padding:26px 16px;min-height:240px}.branch-hero img{height:125px}.panel{margin:0 12px 25px;padding:20px 15px}.tabs button{padding:10px 14px;font-size:12px}}
