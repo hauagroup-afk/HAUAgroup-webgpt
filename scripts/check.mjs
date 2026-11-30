@@ -18,8 +18,16 @@ for (const file of functionFiles) {
   try { execFileSync(process.execPath, ["--check", file], { stdio: "pipe" }); }
   catch (error) { failures.push("JavaScript syntax: " + relative(root, file) + " — " + (error.stderr?.toString() || error.message)); }
 }
+// Validate browser-side admin scripts as well as Pages Functions.
+for (const file of ["admin/admin.js", "admin/boot.js"]) {
+  try { execFileSync(process.execPath, ["--check", join(root, file)], { stdio: "pipe" }); }
+  catch (error) { failures.push("JavaScript syntax: " + file + " — " + (error.stderr?.toString() || error.message)); }
+}
+
 const pages = ["index.html", "admin/index.html"];
 const headers = readFileSync(join(root, "_headers"), "utf8");
+const adminHtml = readFileSync(join(root, "admin/index.html"), "utf8");
+if (adminHtml.includes("\\\\n")) failures.push("Literal escaped newline sequences found in admin HTML");
 const middleware = readFileSync(join(root, "functions/_middleware.js"), "utf8");
 for (const page of pages) {
   if (!existsSync(join(root, page))) { failures.push("Missing page: " + page); continue; }
