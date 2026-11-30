@@ -28,3 +28,12 @@
 
 /* Temporary typographic identity cards until official branch logos are approved */
 .branch-name-placeholder{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;width:100%;font-family:Georgia,serif;font-weight:700;letter-spacing:.2em;font-size:clamp(20px,3vw,32px);color:#e7d6a3;text-shadow:0 0 20px #d8b45b44;text-align:center}.branch-name-placeholder span{font-size:.55em;letter-spacing:.3em;margin-top:8px;color:#d1aa5d}
+
+/* Premium finish: keyboard accessibility, branch typography and motion preferences */
+.card:focus-visible,.nav a:focus-visible,.header-cta:focus-visible,.primary-action:focus-visible,.story-action:focus-visible,.lang:focus-visible,.footer-nav a:focus-visible{outline:2px solid #f2d78e;outline-offset:4px}
+.branch-name-placeholder{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;width:100%;font-family:Georgia,serif;font-weight:700;letter-spacing:.2em;font-size:clamp(20px,3vw,32px);color:#e7d6a3;text-shadow:0 0 20px #d8b45b44;text-align:center}
+.branch-name-placeholder span{font-size:.55em;letter-spacing:.3em;margin-top:8px;color:#d1aa5d}
+.card.tech .branch-name-placeholder{color:#b9dfff;text-shadow:0 0 24px #57b5ff55}
+.card.agri .branch-name-placeholder{color:#d5efb8;text-shadow:0 0 24px #82bd5755}
+@media(max-width:600px){.branch-name-placeholder{font-size:20px;letter-spacing:.14em}.branch-name-placeholder span{letter-spacing:.2em}.topbar{gap:7px}.nav{padding:2px 0 4px}.language-wrap{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
