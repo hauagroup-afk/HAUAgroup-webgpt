@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090909"><title>HAUA GROUP · Administration</title>
-<link rel="stylesheet" href="/admin/admin.css?v=20261129-1"></head>
+<link rel="stylesheet" href="/admin/admin.css?v=20261130-marketplace"></head>
 <body>
 <header><div class="brand"><img src="/assets/brand-1.png" alt="HAUA GROUP"><div><b>HAUA GROUP</b><small>SECURE ADMINISTRATION</small></div></div><a href="/">View public website</a></header>
 <main class="wrap">
@@ -23,14 +23,17 @@
  <section id="productsPanel" class="card">
   <div class="row"><h2 class="heading small-heading">Product catalogue</h2><button id="reloadProducts" class="secondary" type="button">Refresh</button></div>
   <form id="productForm">
-   <div class="grid">
-    <div class="field"><label for="company">BRAND</label><select id="company" required></select></div>
-    <div class="field"><label for="slug">PRODUCT URL SLUG</label><input id="slug" maxlength="100" pattern="[a-z0-9-]+" placeholder="example-product" required></div>
-    <div class="field"><label for="nameEn">PRODUCT NAME · ENGLISH</label><input id="nameEn" maxlength="160" required></div>
-    <div class="field"><label for="nameBn">PRODUCT NAME · বাংলা</label><input id="nameBn" maxlength="160"></div>
-    <div class="field"><label for="nameAr">PRODUCT NAME · العربية</label><input id="nameAr" maxlength="160" dir="rtl"></div><div class="field"><label for="imageUrl">PRODUCT IMAGE URL (HTTPS)</label><input id="imageUrl" maxlength="1000" type="url" placeholder="https://..."></div><div class="field"><label for="unitPrice">PRICE · BDT (OPTIONAL)</label><input id="unitPrice" type="number" min="0" max="10000000" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+   <div class="market-form">
+    <div class="field"><label for="company">কোম্পানি / ব্র্যান্ড *</label><select id="company" required></select></div>
+    <div class="field"><label for="nameEn">পণ্যের নাম *</label><input id="nameEn" maxlength="160" placeholder="পণ্যের নাম লিখুন" required></div>
+    <details class="optional"><summary>অন্যান্য ভাষায় নাম (ঐচ্ছিক)</summary><div class="field"><label for="nameBn">বাংলা নাম</label><input id="nameBn" maxlength="160"></div><div class="field"><label for="nameAr">আরবি নাম</label><input id="nameAr" maxlength="160" dir="rtl"></div></details>
+    <div class="field"><label for="unitPrice">দাম (টাকা)</label><input id="unitPrice" type="number" min="0" max="10000000" step="0.01" inputmode="decimal" placeholder="যেমন ১২০০"></div>
+    <div class="field"><label for="imageUrls">পণ্যের ছবির HTTPS লিংক (প্রতি লাইনে একটি)</label><textarea id="imageUrls" rows="3" placeholder="https://..."></textarea><small class="muted">সর্বোচ্চ ৫টি ছবি-লিংক।</small></div>
+    <div class="field"><label for="videoUrl">ভিডিও লিংক (ঐচ্ছিক)</label><input id="videoUrl" type="url" placeholder="YouTube / video link"></div>
+    <div class="field"><label for="descriptionBn">পণ্যের বিস্তারিত বিবরণ</label><textarea id="descriptionBn" rows="5" placeholder="পণ্যের বৈশিষ্ট্য, ব্যবহার, উপকারিতা ইত্যাদি লিখুন"></textarea></div>
+    <details class="optional"><summary>URL slug (স্বয়ংক্রিয়, প্রয়োজন হলে সম্পাদনা করুন)</summary><div class="field"><label for="slug">URL slug</label><input id="slug" maxlength="100" pattern="[a-z0-9-]+" placeholder="product-name" required></div></details>
    </div>
-   <button type="submit">Save as draft</button><span id="productStatus" class="status" role="status" aria-live="polite"></span>
+   <button type="submit">পণ্য সংরক্ষণ করুন</button><span id="productStatus" class="status" role="status" aria-live="polite"></span>
   </form><div id="productsList" class="list"></div>
  </section>
  <section id="inquiriesPanel" class="card hidden"><div class="row"><h2 class="heading small-heading">Customer inquiries</h2><button id="reloadInquiries" class="secondary" type="button">Refresh</button></div><div id="inquiriesList" class="list"></div></section>
