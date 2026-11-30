@@ -2,7 +2,8 @@ import { json } from "../_utils.js";
 
 export async function onRequestGet({ env }) {
   const rawUrl = (env.SUPABASE_URL || "").trim();
-  const url = rawUrl.endsWith("/") ? rawUrl.slice(0, -1) : rawUrl;
+  // Normalize Supabase project URL even if the Cloudflare variable includes /rest/v1.
+  const url = rawUrl.replace(/\/rest\/v1\/?$/i, "").replace(/\/+$/, "");
   const key = env.SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) return json({ error: "Public data service configuration missing.", details: { url: Boolean(url), key: Boolean(key) } }, 503);
   try {
