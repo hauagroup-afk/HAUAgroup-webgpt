@@ -31,9 +31,11 @@ export async function onRequestPost({request,env}) {
     if(!companyId||!UUID.test(companyId)) return authResponse({error:"Select a valid company."},ctx,400);
     const price=body.unit_price==null||body.unit_price===""?null:Number(body.unit_price);
     if(price!==null&&(!Number.isFinite(price)||price<0||price>10000000)) return authResponse({error:"Enter a valid product price in BDT."},ctx,400);
-    const imageUrl=body.image_url==null||body.image_url===""?null:body.image_url;
-    if(imageUrl!==null&&(typeof imageUrl!=="string"||imageUrl.length>1000||!/^https:\/\/[^\s]+$/i.test(imageUrl))) return authResponse({error:"Product image must be a valid HTTPS URL."},ctx,400);
-    const payload={company_id:companyId,category_id:body.category_id||null,slug:body.slug.trim().toLowerCase(),name:body.name,summary:body.summary||{},description:body.description||{},specifications:body.specifications||{},image_paths:imageUrl?[imageUrl]:[],unit_price:price,currency:"BDT",status:"draft",featured:false,sort_order:0};
+    const urls=Array.isArray(body.image_urls)?body.image_urls.slice(0,5):(body.image_url?[body.image_url]:[]);
+    if(urls.some(u=>typeof u!=="string"||u.length>1000||!/^https:\/\/[^\s]+$/i.test(u))) return authResponse({error:"Images must be valid HTTPS URLs."},ctx,400);
+    const video=body.video_url||null;
+    if(video!==null&&(typeof video!=="string"||video.length>1000||!/^https:\/\/[^\s]+$/i.test(video))) return authResponse({error:"Video must be a valid HTTPS URL."},ctx,400);
+    const payload={company_id:companyId,category_id:body.category_id||null,slug:body.slug.trim().toLowerCase(),name:body.name,summary:body.summary||{},description:body.description||{},specifications:video?{video_url:video}:{},image_paths:urls,unit_price:price,currency:"BDT",status:"draft",featured:false,sort_order:0};
     const r=await supabaseRequest(ctx,"/rest/v1/products",{method:"POST",headers:{Prefer:"return=representation"},body:JSON.stringify(payload)});
     if(!r.ok) return authResponse({error:"Unable to create product. Check slug uniqueness and permissions."},ctx,400);
     return authResponse({product:(await r.json())[0]},ctx,201);
