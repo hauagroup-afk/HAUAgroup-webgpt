@@ -13,3 +13,9 @@
 .market-status{color:#e8d49b}
 .market-modal-card .market-add{margin-top:10px}
 @media(max-width:520px){.market-cartitem{grid-template-columns:1fr 65px;}.market-cartitem span,.market-cartitem button{grid-column:2}}
+
+/* Premium floating contact shortcut */
+.haua-contact-bubble{position:fixed;z-index:80;right:18px;bottom:20px;display:flex;align-items:center;gap:10px;padding:13px 19px;border-radius:999px;background:linear-gradient(125deg,#d5ae55,#f1d994);color:#17130a;text-decoration:none;font-weight:750;box-shadow:0 12px 35px #0008,0 0 0 1px #fff3;transition:transform .2s,box-shadow .2s}
+.haua-contact-bubble:hover,.haua-contact-bubble:focus-visible{transform:translateY(-3px);box-shadow:0 16px 40px #0009;outline:2px solid #f6df9a;outline-offset:3px}
+.haua-contact-icon{font-size:20px;line-height:1}
+@media(max-width:520px){.haua-contact-bubble{right:12px;bottom:12px;padding:12px 16px}.haua-contact-label{font-size:14px}}
