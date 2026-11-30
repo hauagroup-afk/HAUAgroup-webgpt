@@ -19,3 +19,24 @@
 .haua-contact-bubble:hover,.haua-contact-bubble:focus-visible{transform:translateY(-3px);box-shadow:0 16px 40px #0009;outline:2px solid #f6df9a;outline-offset:3px}
 .haua-contact-icon{font-size:20px;line-height:1}
 @media(max-width:520px){.haua-contact-bubble{right:12px;bottom:12px;padding:12px 16px}.haua-contact-label{font-size:14px}}
+
+
+/* HAUA marketplace and branch content finishing layer */
+.catalogue-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:22px}
+.product-tile{border:1px solid #b58b4055;border-radius:14px;padding:18px;background:linear-gradient(145deg,#21170b,#0b0906);color:#e8dcc4;box-shadow:0 10px 25px #0007}
+.product-tile h4{font:500 18px Georgia,serif;color:#e9cb7b;margin:0 0 10px}
+.product-tile p{font-size:13px;line-height:1.7;color:#c9bda7;margin:0 0 8px}
+.inquiry-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px;padding-top:24px;border-top:1px solid #c99b4350}
+.inquiry-form label{display:grid;gap:8px;color:#dfc98f;font-size:13px}
+.inquiry-form label:has(textarea){grid-column:1/-1}
+.inquiry-form input,.inquiry-form textarea{width:100%;background:#090807;border:1px solid #9a763d66;border-radius:10px;padding:12px;color:#f4eee2;font:inherit;outline:none}
+.inquiry-form input:focus,.inquiry-form textarea:focus{border-color:#f0d28a;box-shadow:0 0 0 3px #d8b45b18}
+.inquiry-form textarea{min-height:120px;resize:vertical}
+.inquiry-form button{justify-self:start;border:1px solid #f1d48c;border-radius:30px;padding:12px 22px;background:linear-gradient(120deg,#c18b35,#f5dc94);color:#17130a;font-weight:700;cursor:pointer}
+.inquiry-form button:disabled{opacity:.6;cursor:wait}
+.panel-status{grid-column:1/-1;color:#e9cb7b;font-size:13px}
+.honeypot{position:absolute!important;left:-9999px!important;opacity:0!important}
+.market-tile,.product-tile{transition:transform .22s,border-color .22s,box-shadow .22s}
+.market-tile:hover,.product-tile:hover{transform:translateY(-2px);border-color:#d8b45b88;box-shadow:0 15px 35px #0009}
+.market-modal-card{box-shadow:0 24px 80px #000c}
+@media(max-width:620px){.inquiry-form{grid-template-columns:1fr}.inquiry-form label:has(textarea){grid-column:auto}.catalogue-grid{grid-template-columns:1fr}.market-cartitem{grid-template-columns:minmax(0,1fr) auto;gap:8px}}
