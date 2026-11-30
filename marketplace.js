@@ -34,8 +34,7 @@
    if(!found.length){let p=document.createElement("p");p.textContent=currentLang==="bn"?"কোনো পণ্য পাওয়া যায়নি।":"No products match.";grid.append(p)}
    found.forEach(p=>{
     const card=document.createElement("article");card.className="product-tile market-tile";
-    const media=document.createElement("div");media.className="market-media";let imgsrc=productImage(p);
-    if(imgsrc){let img=document.createElement("img");img.loading="lazy";img.alt=val(p.name);img.src=imgsrc;media.append(img)}else{media.textContent=currentBranch==="ruhama"?"APP / UI":currentBranch==="waha"?"AGRI":currentBranch==="attire"?"STYLE":"FOOD";media.className+=" market-placeholder"}
+    const media=document.createElement("div");media.className="market-media";const imageList=Array.isArray(p.image_paths)?p.image_paths.filter(x=>typeof x==="string"&&/^\/(?!\/)|^https:\/\//.test(x)):[];if(imageList.length){imageList.slice(0,5).forEach(src=>{const img=document.createElement("img");img.loading="lazy";img.alt=val(p.name);img.src=src;media.append(img)})}else{media.textContent=currentBranch==="ruhama"?"APP / UI":currentBranch==="waha"?"AGRI":currentBranch==="attire"?"STYLE":"FOOD";media.className+=" market-placeholder"}
     const h=document.createElement("h4");h.textContent=val(p.name)||p.slug;const desc=document.createElement("p");desc.textContent=val(p.summary);
     card.append(media,h,desc);
     if(p.unit_price!=null){let pr=document.createElement("p");pr.className="market-price";pr.textContent=price(p);card.append(pr)}
