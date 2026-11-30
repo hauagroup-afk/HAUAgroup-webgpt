@@ -75,9 +75,10 @@ if (!orderSource.includes("const deliveryCents = 0;") || orderSource.includes("m
   failures.push("Client-controlled delivery fee detected in order endpoint");
 }
 
+if (!existsSync(join(root,"admin/admin.js")) || !existsSync(join(root,"admin/admin.css"))) failures.push("Missing external admin assets");
+
 if (failures.length) {
   for (const failure of failures) console.error("FAIL: " + failure);
   process.exit(1);
 }
-if (!existsSync(join(root,"admin/admin.js")) || !existsSync(join(root,"admin/admin.css"))) failures.push("Missing external admin assets");
 console.log("HAUA GROUP checks passed: JavaScript syntax, local assets, no inline handlers/styles, and CSP hashes.");
