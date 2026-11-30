@@ -11,7 +11,7 @@ export async function onRequestPost({request,env}){
  const ext=({ "image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif","video/mp4":"mp4","video/webm":"webm","video/quicktime":"mov"})[file.type];
  const path=ctx.profile.id+"/"+crypto.randomUUID()+"."+ext;
  const upload=await supabaseRequest(ctx,"/storage/v1/object/product-media/"+path,{method:"POST",headers:{"content-type":file.type,"x-upsert":"false"},body:file});
- if(!upload.ok)return authResponse({error:"Upload failed. Please retry."},ctx,502);
+ if(!upload.ok){const details=await upload.text().catch(()=>"" );return authResponse({error:"Storage upload failed.",details:details.slice(0,300)},ctx,502);}
  return authResponse({url:ctx.url+"/storage/v1/object/public/product-media/"+path},ctx,201);
  }catch{return json({error:"Media upload service unavailable."},503)}
 }
