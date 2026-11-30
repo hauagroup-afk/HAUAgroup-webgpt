@@ -22,7 +22,7 @@ export async function onRequestPost({request,env}) {
   if(!isSameOrigin(request)) return json({error:"Request origin rejected."},403);
   const parsed=await readBody(request);if(parsed.error)return json({error:parsed.error},parsed.status);
   const body=parsed.body;
-  if(!validText(body.slug,100)||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(body.slug.trim().toLowerCase())||!body.name||typeof body.name!=="object"||Array.isArray(body.name)||!validText(body.name.en,160)) return json({error:"English product name and a valid slug are required."},400);
+  if(!validText(body.slug,100)||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(body.slug.trim().toLowerCase())||!body.name||typeof body.name!=="object"||Array.isArray(body.name)||!(validText(body.name.en,160)||validText(body.name.bn,160))) return json({error:"A product name in English or Bengali and a valid slug are required."},400);
   if(body.category_id!=null&&body.category_id!==""&&!UUID.test(body.category_id))return json({error:"Invalid category."},400);
   try {
     const ctx=await getAdminContext(request,env);
