@@ -7,7 +7,7 @@ export async function onRequestPost({ request, env }) {
     (typeof body?.token_hash === "string" && body.token_hash.length >= 20 && body.token_hash.length <= 4096);
   if (!tokenValid || typeof body.password !== "string" || body.password.length < 12 || body.password.length > 256)
     return json({ error: "Invalid recovery request or password." }, 400);
-  const url = (env.SUPABASE_URL || "").replace(/\\/rest\\/v1\\/?$/, "").replace(/\\/$/, "");
+  const url = (env.SUPABASE_URL || "").replace("/rest/v1", "").replace(/\/$/, "");
   const key = env.SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) return json({ error: "Authentication service is not configured." }, 503);
   let token = body.access_token;
