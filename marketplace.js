@@ -26,8 +26,8 @@
   toolbar.append(search,select);panel.append(toolbar);
   const grid=document.createElement("div");grid.className="catalogue-grid";panel.append(grid);
   const products=data.products||[];
-  const cartBar=document.createElement("div");cartBar.className="market-cartbar";panel.append(cartBar);
-  function cartUpdate(){cartBar.replaceChildren();const b=document.createElement("button");b.className="market-detail";b.textContent=w("cart")+" · "+cart.reduce((a,x)=>a+x.quantity,0);b.addEventListener("click",cartView);cartBar.append(b)}
+  const cartBar=null;
+  function cartUpdate(){return;}
   function draw(){
    grid.replaceChildren();let term=search.value.trim().toLocaleLowerCase();
    let found=products.filter(p=>(!select.value||p.category_id===select.value)&&(!term||[val(p.name),val(p.summary),val(p.description),p.slug].join(" ").toLowerCase().includes(term)));
@@ -39,7 +39,7 @@
     card.append(media,h,desc);
     if(p.unit_price!=null){let pr=document.createElement("p");pr.className="market-price";pr.textContent=price(p);card.append(pr)}
     let detail=document.createElement("button");detail.className="market-detail";detail.textContent=currentLang==="bn"?"বিস্তারিত":"Details";detail.addEventListener("click",()=>details(p));card.append(detail);
-    if(p.unit_price!=null){let add=document.createElement("button");add.className="market-detail market-add";add.textContent=w("add");add.addEventListener("click",()=>{let item=cart.find(x=>x.product_id===p.id);if(item)item.quantity=Math.min(99,item.quantity+1);else cart.push({product_id:p.id,quantity:1,product:p});cartUpdate()});card.append(add)}
+    
     grid.append(card)
    });cartUpdate();
   }
@@ -54,7 +54,7 @@
   if(p.unit_price!=null){let pr=document.createElement("p");pr.className="market-price";pr.textContent=price(p);box.append(pr)}
   if(p.specifications?.video_url&&/^https:\/\//i.test(p.specifications.video_url)){const v=document.createElement("video");v.controls=true;v.preload="metadata";v.src=p.specifications.video_url;v.className="video-preview";box.append(v)}if(p.specifications){let specs=document.createElement("pre");specs.className="market-specs";specs.textContent=typeof p.specifications==="string"?p.specifications:JSON.stringify(Object.fromEntries(Object.entries(p.specifications).filter(([k])=>k!=="video_url")),null,2);if(specs.textContent.trim()&&specs.textContent!=="{}")box.append(specs)}if(p.id){const reviews=document.createElement("section");reviews.className="market-reviews";const rh=document.createElement("h3");rh.textContent=currentLang==="bn"?"গ্রাহকের রিভিউ":"Customer reviews";reviews.append(rh);const summary=document.createElement("p");summary.textContent=currentLang==="bn"?"রিভিউ লোড হচ্ছে…":"Loading reviews…";reviews.append(summary);fetch("/api/public/reviews?product_id="+encodeURIComponent(p.id)).then(r=>r.ok?r.json():Promise.reject()).then(data=>{summary.textContent=data.count?(data.average.toFixed(1)+" / 5 · "+data.count+" reviews"):(currentLang==="bn"?"এখনো কোনো রিভিউ নেই":"No reviews yet");(data.reviews||[]).slice(0,6).forEach(x=>{const r=document.createElement("blockquote");r.textContent="★".repeat(x.rating)+"\n"+x.review_text;reviews.append(r)})}).catch(()=>summary.textContent=currentLang==="bn"?"রিভিউ লোড করা যায়নি":"Reviews unavailable");box.append(reviews)}
   if(currentBranch==="waha"){let advisory=document.createElement("aside");advisory.className="market-note";advisory.textContent=currentLang==="bn"?"পুষ্টি ও স্বাস্থ্যসংক্রান্ত তথ্য সাধারণ নির্দেশনা; ব্যক্তিগত স্বাস্থ্য সিদ্ধান্তের জন্য নির্ভরযোগ্য উৎস/বিশেষজ্ঞের পরামর্শ নিন।":"Nutrition and health notes are general information, not medical advice.";box.append(advisory)}
-  if(p.unit_price!=null){let add=document.createElement("button");add.className="market-detail market-add";add.textContent=w("add");add.addEventListener("click",()=>{let item=cart.find(x=>x.product_id===p.id);if(item)item.quantity=Math.min(99,item.quantity+1);else cart.push({product_id:p.id,quantity:1,product:p});dismiss();render(branchData[currentBranch])});box.append(add)}
+  
   function dismiss(){modal.remove();document.removeEventListener("keydown",onKey);if(prev?.focus)prev.focus()}
   close.addEventListener("click",dismiss);function onKey(e){if(e.key==="Escape")dismiss();if(e.key==="Tab"){let fs=[...box.querySelectorAll("button")];if(fs.length&&e.shiftKey&&document.activeElement===fs[0]){e.preventDefault();fs[fs.length-1].focus()}else if(fs.length&&!e.shiftKey&&document.activeElement===fs[fs.length-1]){e.preventDefault();fs[0].focus()}}}
   modal.append(box);modal.addEventListener("click",e=>{if(e.target===modal)dismiss()});document.body.append(modal);document.addEventListener("keydown",onKey);close.focus();
