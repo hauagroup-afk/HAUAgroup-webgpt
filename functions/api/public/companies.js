@@ -1,7 +1,8 @@
 import { json } from "../_utils.js";
 
 export async function onRequestGet({ env }) {
-  const url = (env.SUPABASE_URL || "").replace(/\\/$/, "");
+  const rawUrl = (env.SUPABASE_URL || "").trim();
+  const url = rawUrl.endsWith("/") ? rawUrl.slice(0, -1) : rawUrl;
   const key = env.SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) return json({ error: "Public data service configuration missing.", details: { url: Boolean(url), key: Boolean(key) } }, 503);
   try {
