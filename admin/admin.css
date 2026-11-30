@@ -4,3 +4,5 @@
 @media(max-width:700px){.grid{grid-template-columns:1fr}.wrap{margin-top:30px}.card{padding:19px}}
 
 .forgot-link{margin-top:10px}
+
+.market-form{display:grid;gap:8px}.market-form .field{margin:8px 0}.market-form textarea{resize:vertical;min-height:80px}.optional{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;color:var(--gold2)}.optional summary{cursor:pointer;font-weight:600}.market-form small{font-size:12px}#productForm>button{width:100%;margin-top:12px;padding:14px;border-radius:14px;font-size:16px}.tabs{flex-wrap:wrap}
