@@ -3,7 +3,8 @@ const SLUGS=new Set(["lazeez","rifa-aimans-attire","ruhama-technology","waha-agr
 export async function onRequestGet({ request, env }) {
   const slug=new URL(request.url).searchParams.get("company");
   if(!SLUGS.has(slug)) return json({error:"Unknown company."},404);
-  const url=(env.SUPABASE_URL||"").replace(/\/$/,""),key=env.SUPABASE_PUBLISHABLE_KEY;
+  const rawUrl=(env.SUPABASE_URL||"").trim();
+  const url=rawUrl.replace(/\/rest\/v1\/?$/i, "").replace(/\/+$/, ""),key=env.SUPABASE_PUBLISHABLE_KEY;
   if(!url||!key) return json({error:"Catalogue service is not configured."},503);
   const headers={apikey:key,Accept:"application/json"};
   const companyRes=await fetch(`${url}/rest/v1/companies?slug=eq.${encodeURIComponent(slug)}&is_active=eq.true&select=id,slug,name,description,brand_color,logo_path`,{headers});
