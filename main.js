@@ -1,6 +1,6 @@
 
 const branches={
- lazeez:{slug:"lazeez",name:"LAZEEZ",sub:"FOOD · SWEETS & DESSERTS",img:"assets/brand-2.png",desc:{en:"A dedicated home for the LAZEEZ brand, its products and company information.",bn:"LAZEEZ ব্র্যান্ড, পণ্য ও প্রতিষ্ঠানের তথ্যের জন্য নির্ধারিত বিভাগ।",ar:"مساحة مخصصة لعلامة LAZEEZ ومنتجاتها ومعلوماتها."}},
+ lazeez:{slug:"lazeez",name:"Laziz Food",sub:"FOOD · SWEETS & DESSERTS",img:"assets/brand-2.png",desc:{en:"A dedicated home for the Laziz Food brand, its products and company information.",bn:"Laziz Food ব্র্যান্ড, পণ্য ও প্রতিষ্ঠানের তথ্যের জন্য নির্ধারিত বিভাগ।",ar:"مساحة مخصصة لعلامة Laziz Food ومنتجاتها ومعلوماتها."}},
  attire:{slug:"rifa-aimans-attire",name:"Rifa Aiman’s Attire",sub:"PREMIUM APPAREL",img:"assets/brand-3.png",desc:{en:"A dedicated home for Rifa Aiman’s Attire, its collections and brand information.",bn:"Rifa Aiman’s Attire-এর কালেকশন ও ব্র্যান্ড পরিচিতির বিভাগ।",ar:"مساحة مخصصة لمجموعات Rifa Aiman’s Attire ومعلومات العلامة."}},
  ruhama:{slug:"ruhama-technology",name:"RUHAMA TECHNOLOGY",sub:"TECHNOLOGY & DIGITAL",img:"assets/brand-4.png",desc:{en:"A dedicated home for Ruhama Technology and its digital solutions.",bn:"Ruhama Technology ও এর ডিজিটাল সমাধানের বিভাগ।",ar:"مساحة مخصصة لتقنية Ruhama وحلولها الرقمية."}},
  waha:{slug:"waha-agri",name:"WAHA AGRI",sub:"AGRICULTURE & GROWTH",img:"assets/brand-5.png",desc:{en:"A dedicated home for WAHA AGRI and its agricultural initiatives.",bn:"WAHA AGRI ও এর কৃষি উদ্যোগের বিভাগ।",ar:"مساحة مخصصة لمبادرات WAHA AGRI الزراعية."}}
