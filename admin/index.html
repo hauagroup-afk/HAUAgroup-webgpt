@@ -24,7 +24,7 @@
   <div class="row"><h2 class="heading small-heading">Product catalogue</h2><button id="reloadProducts" class="secondary" type="button">Refresh</button></div>
   <form id="productForm">
    <div class="market-form">
-    <div class="field"><label for="company">কোম্পানি / ব্র্যান্ড *</label><select id="company" required></select></div>
+    <div class="field"><div class="row"><label for="company">কোম্পানি / ব্র্যান্ড *</label><button id="refreshCompanies" class="secondary" type="button">কোম্পানি Refresh</button></div><select id="company" required></select></div>
     <div class="field"><label for="nameEn">পণ্যের নাম *</label><input id="nameEn" maxlength="160" placeholder="ইংরেজি নাম (ঐচ্ছিক)"></div>
     <details class="optional"><summary>অন্যান্য ভাষায় নাম (ঐচ্ছিক)</summary><div class="field"><label for="nameBn">বাংলা নাম</label><input id="nameBn" maxlength="160"></div><div class="field"><label for="nameAr">আরবি নাম</label><input id="nameAr" maxlength="160" dir="rtl"></div></details>
     <div class="field"><label for="unitPrice">দাম (টাকা)</label><input id="unitPrice" type="number" min="0" max="10000000" step="0.01" inputmode="decimal" placeholder="যেমন ১২০০"></div>
