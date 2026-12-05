@@ -25,7 +25,7 @@ for (const file of ["admin/admin.js", "admin/boot.js", "admin/reset-password.js"
 }
 
 const pages = ["public/index.html", "public/admin/index.html"];
-const headers = readFileSync(join(root, "_headers"), "utf8");
+const headers = readFileSync(join(root, "public/_headers"), "utf8");
 const adminHtml = readFileSync(join(root, "public/admin/index.html"), "utf8");
 if (adminHtml.includes("\\\\n")) failures.push("Literal escaped newline sequences found in admin HTML");
 const middleware = readFileSync(join(root, "functions/_middleware.js"), "utf8");
