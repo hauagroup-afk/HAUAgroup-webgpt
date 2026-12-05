@@ -76,6 +76,24 @@ if (!orderSource.includes("const deliveryCents = 0;") || orderSource.includes("m
 }
 
 if (!existsSync(join(root,"admin/admin.js")) || !existsSync(join(root,"admin/admin.css"))) failures.push("Missing external admin assets");
+const auditApiPath = "functions/api/admin/audit-log.js";
+if (!existsSync(join(root, auditApiPath))) failures.push("Missing admin audit log endpoint");
+else {
+  const auditApi = readFileSync(join(root, auditApiPath), "utf8");
+  for (const marker of ["getAdminContext", "company_admin", "admin_audit_logs", "occurred_at.desc"]) {
+    if (!auditApi.includes(marker)) failures.push("Audit log access invariant missing: " + marker);
+  }
+}
+const auditMigration = join(root, "supabase/migrations/20261205080000_admin_audit_log.sql");
+if (!existsSync(auditMigration)) failures.push("Missing admin audit log migration");
+else {
+  const sql = readFileSync(auditMigration, "utf8");
+  for (const marker of ["enable row level security", "admins read audit logs in scope", "security definer", "private.capture_admin_audit_log", "changed_columns"]) {
+    if (!sql.toLowerCase().includes(marker.toLowerCase())) failures.push("Audit log migration invariant missing: " + marker);
+  }
+}
+if (!readFileSync(join(root, "admin/index.html"), "utf8").includes('id="auditLogsPanel"')) failures.push("Admin audit log panel is missing`);
+
 
 if (failures.length) {
   for (const failure of failures) console.error("FAIL: " + failure);
