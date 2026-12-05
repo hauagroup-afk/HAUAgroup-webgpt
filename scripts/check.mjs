@@ -49,7 +49,7 @@ for (const page of pages) {
 // Basic security invariants for public endpoints.
 const securityFiles = {
   "functions/api/auth/login.js": ["isSameOrigin", "Content-Length", "set-cookie"],
-  "functions/api/public/orders.js": ["isSameOrigin", "SUPABASE_SECRET_KEY", "unit_price", "payment_method"],
+  "functions/api/public/orders.js": ["isSameOrigin", "SUPABASE_SECRET_KEY", "unit_price", "payment_method", "rpc/create_public_cod_order"],
   "functions/api/public/inquiries.js": ["isSameOrigin", "Content-Length"],
   "functions/api/admin/content.js": ["isSameOrigin", "getAdminContext", "company_admin", "is_published"],
 };
@@ -75,6 +75,15 @@ if (!orderSource.includes("const deliveryCents = 0;") || orderSource.includes("m
   failures.push("Client-controlled delivery fee detected in order endpoint");
 }
 
+if (orderSource.includes("/rest/v1/order_items") || orderSource.includes("/rest/v1/orders")) failures.push("Order endpoint must use the atomic order RPC, not split REST writes");
+const orderMigrationPath = "supabase/migrations/20261205060000_atomic_public_cod_order.sql";
+if (!existsSync(join(root, orderMigrationPath))) failures.push("Missing atomic COD order migration");
+else {
+  const migration = readFileSync(join(root, orderMigrationPath), "utf8");
+  for (const marker of ["security definer", "set search_path = pg_catalog", "revoke all", "from anon", "from authenticated", "to service_role", "insert into public.orders", "insert into public.order_items"]) {
+    if (!migration.toLowerCase().includes(marker.toLowerCase())) failures.push("Atomic order migration security invariant missing: " + marker);
+  }
+}
 if (!existsSync(join(root,"public/admin/admin.js")) || !existsSync(join(root,"public/admin/admin.css"))) failures.push("Missing external admin assets");
 const wrangler = readFileSync(join(root, "wrangler.toml"), "utf8");
 if (!wrangler.includes("pages_build_output_dir = \"public\"")) failures.push("Cloudflare Pages output must be public/");
