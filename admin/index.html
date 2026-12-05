@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><title>HAUA GROUP · Administration</title>
+<link rel="stylesheet" href="/admin/admin.css?v=20261130-premium"></head>
+<body>
+<header><div class="brand"><img src="/assets/brand-1.png" alt="HAUA GROUP"><div><b>HAUA GROUP</b><small>SECURE ADMINISTRATION</small></div></div><a href="/">View public website</a></header>
+<main class="wrap">
+<section id="loginView" class="login card">
+ <div class="eyebrow">Private access · Authorized staff only</div><h1 class="heading">Administrator Sign In</h1>
+ <p class="muted">This portal is restricted to invited and approved administrators. Public registration is disabled.</p>
+ <form id="loginForm">
+  <div class="field"><label for="email">EMAIL ADDRESS</label><input id="email" name="email" type="email" autocomplete="username" maxlength="254" required></div>
+  <div class="field"><label for="password">PASSWORD</label><input id="password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="256" required></div>
+  <button type="submit">Secure sign in</button><button id="forgotPassword" class="secondary forgot-link" type="button">Forgot password?</button><div id="loginStatus" class="status" role="status" aria-live="polite"></div>
+ </form>
+</section>
+<section id="dashboard" class="hidden">
+ <div class="row"><div><div class="eyebrow">HAUA GROUP · CONTROL CENTRE</div><h1 class="heading">Administration</h1><p id="profileLabel" class="muted"></p></div><button id="logout" class="secondary" type="button">Sign out</button></div>
+ <div class="notice">Your access is limited by your administrator role and the database row-level security policies. Never share your password or leave this session open on a shared device.</div>
+ <div class="tabs"><button class="active" data-tab="products" type="button">পণ্য</button><button data-tab="partners" type="button">Partners · Investors</button><button data-tab="inquiries" type="button">Inquiries</button><button data-tab="orders" type="button">Orders</button><button data-tab="content" type="button">Apps · Ads · Content</button><button data-tab="reviews" type="button">Reviews</button><button data-tab="settings" type="button">Settings</button></div>
+ <section id="productsPanel" class="card">
+  <div class="row"><h2 class="heading small-heading">Product catalogue</h2><button id="reloadProducts" class="secondary" type="button">Refresh</button></div>
+  <form id="productForm">
+   <div class="market-form">
+    <div class="field"><div class="row"><label for="company">কোম্পানি / ব্র্যান্ড *</label><button id="refreshCompanies" class="secondary" type="button">কোম্পানি Refresh</button></div><select id="company" required></select></div>
+    <div class="field"><label for="nameEn">পণ্যের নাম *</label><input id="nameEn" maxlength="160" placeholder="ইংরেজি নাম (ঐচ্ছিক)"></div>
+    <details class="optional"><summary>অন্যান্য ভাষায় নাম (ঐচ্ছিক)</summary><div class="field"><label for="nameBn">বাংলা নাম</label><input id="nameBn" maxlength="160"></div><div class="field"><label for="nameAr">আরবি নাম</label><input id="nameAr" maxlength="160" dir="rtl"></div></details>
+    <div class="field"><label for="unitPrice">দাম (টাকা)</label><input id="unitPrice" type="number" min="0" max="10000000" step="0.01" inputmode="decimal" placeholder="যেমন ১২০০"></div>
+    <div class="field"><label for="imageFiles">পণ্যের ছবি · ফোনের গ্যালারি থেকে (সর্বোচ্চ ৫টি)</label><input id="imageFiles" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple><div id="imagePreview" class="preview-grid"></div><small class="muted">প্রতি ছবি ১২ MB পর্যন্ত · JPG, PNG, WEBP, GIF</small></div>
+    <div class="field"><label for="videoFile">পণ্যের ভিডিও · সরাসরি আপলোড (ঐচ্ছিক)</label><input id="videoFile" type="file" accept="video/mp4,video/webm,video/quicktime"><div id="videoPreview"></div><small class="muted">MP4, WebM বা MOV · সর্বোচ্চ ১০০ MB</small></div>
+    <div class="field"><label for="descriptionBn">পণ্যের বিস্তারিত বিবরণ</label><textarea id="descriptionBn" rows="5" placeholder="পণ্যের বৈশিষ্ট্য, ব্যবহার, উপকারিতা ইত্যাদি লিখুন"></textarea></div>
+    <details class="optional"><summary>URL slug (স্বয়ংক্রিয়, প্রয়োজন হলে সম্পাদনা করুন)</summary><div class="field"><label for="slug">URL slug</label><input id="slug" maxlength="100" pattern="[a-z0-9-]+" placeholder="product-name"></div></details>
+   </div>
+   <label class="field"><input id="publishProduct" type="checkbox"> সংরক্ষণের সঙ্গে সঙ্গে পাবলিক ওয়েবে প্রকাশ করুন</label><button type="submit">পণ্য সংরক্ষণ করুন</button><span id="productStatus" class="status" role="status" aria-live="polite"></span>
+  </form><div id="productsList" class="list"></div>
+ </section>
+ <section id="partnersPanel" class="card hidden"><div class="row"><h2 class="heading small-heading">Partnership & Investor Records</h2><button id="reloadPartners" class="secondary" type="button">Refresh</button></div><form id="partnersForm"><div class="grid"><div class="field"><label for="partnerCompany">Company</label><select id="partnerCompany" required></select></div><div class="field"><label for="partnerName">Contact name *</label><input id="partnerName" required maxlength="160"></div><div class="field"><label for="partnerType">Record type</label><select id="partnerType"><option value="partner">Partner</option><option value="investor">Investor</option><option value="both">Partner & Investor</option></select></div><div class="field"><label for="partnerOrg">Organization</label><input id="partnerOrg" type="text" inputmode="text" autocomplete="organization" autocapitalize="words" maxlength="200" placeholder="কোম্পানি / প্রতিষ্ঠানের নাম লিখুন"></div><div class="field"><label for="partnerPhone">Phone</label><input id="partnerPhone" inputmode="tel"></div><div class="field"><label for="partnerEmail">Email</label><input id="partnerEmail" type="email"></div><div class="field"><label for="partnerAmount">Proposed investment (BDT)</label><input id="partnerAmount" type="number" min="0" inputmode="decimal"></div><div class="field"><label for="partnerAgreedAmount">Agreed amount (BDT)</label><input id="partnerAgreedAmount" type="number" min="0" inputmode="decimal"></div><div class="field"><label for="partnerFollowUp">Follow-up date</label><input id="partnerFollowUp" type="date"></div><div class="field"><label for="partnerContract">Contract / document link (URL)</label><input id="partnerContract" type="url" maxlength="1000" placeholder="https://..."></div></div><div class="field"><label for="partnerNotes">Notes / agreement details</label><textarea id="partnerNotes" rows="3"></textarea></div><button type="submit">Save contact</button><span id="partnerStatus" class="status"></span></form><div id="partnersList" class="list"></div></section>
+ <section id="inquiriesPanel" class="card hidden"><div class="row"><h2 class="heading small-heading">Customer inquiries</h2><button id="reloadInquiries" class="secondary" type="button">Refresh</button></div><div id="inquiriesList" class="list"></div></section>
+ <section id="ordersPanel" class="card hidden"><div class="row"><h2 class="heading small-heading">Customer orders</h2><button id="reloadOrders" class="secondary" type="button">Refresh</button></div><div id="ordersList" class="list"></div></section>
+ <section id="contentPanel" class="card hidden">
+ <div class="row"><h2 class="heading small-heading">Publishing · Apps / UI / Ads / Nutrition</h2><button id="reloadContent" class="secondary" type="button">Refresh</button></div>
+ <p class="muted">Create structured public listings (app, UI model, video promotion, sponsored listing, nutrition notes). Keep content truthful and use accessible URLs; videos are embedded via link, not uploaded here.</p>
+ <form id="contentForm"><div class="grid">
+ <div class="field"><label for="contentCompany">BRAND</label><select id="contentCompany" required></select></div>
+ <div class="field"><label for="contentKey">CONTENT KEY / TYPE</label><input id="contentKey" maxlength="120" placeholder="app:my-app or ad:campaign-name" required></div>
+ <div class="field"><label for="contentTitle">TITLE · ENGLISH</label><input id="contentTitle" maxlength="160" required></div>
+ <div class="field"><label for="contentUrl">LINK / VIDEO URL</label><input id="contentUrl" maxlength="1000" type="url"></div>
+ </div><div class="field"><label for="contentJson">DETAILS JSON (multilingual fields allowed)</label><textarea id="contentJson" rows="7" maxlength="12000" placeholder='{"type":"app","description":{"en":"...","bn":"..."},"download_url":"https://...","version":"1.0"}'></textarea></div>
+ <label><input id="contentPublish" type="checkbox"> Publish immediately</label><button type="submit">Save content</button><span id="contentStatus" class="status" role="status"></span></form><div id="contentList" class="list"></div>
+ </section>
+ <section id="settingsPanel" class="card hidden"><h2 class="heading small-heading">Admin settings</h2><p class="muted">Secure admin account · company access is role-limited.</p><div class="settings-grid"><div class="settings-card"><b>Account & access</b><p>Profile: <span id="settingsProfile"></span></p><p>Reset your password securely using the email flow.</p><p><a href="/admin/reset-password.html">Password recovery instructions</a></p><p>Use sign out on shared devices.</p></div><div class="settings-card"><b>Media rules</b><p>Images 12 MB each · Video 100 MB · Gallery upload.</p><p>Uploads are admin-only; public viewing is enabled for published media.</p></div><div class="settings-card"><b>Partner pipeline</b><p>New · Contacted · Negotiation · Approved · Active · Closed</p><p>Follow-up dates, agreed amount, document link and ledger entries.</p></div></div></section>
+ <section id="reviewsPanel" class="card hidden"><div class="row"><h2 class="heading small-heading">Product reviews · moderation</h2><button id="reloadReviews" class="secondary" type="button">Refresh</button></div><div id="reviewsList" class="list"></div></section>
+ </section>
+</section>
+</main>
+<script src="/admin/boot.js?v=20261130-fix1"></script>
+</body></html>
