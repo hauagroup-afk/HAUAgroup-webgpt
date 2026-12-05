@@ -1,5 +1,5 @@
 const COOKIE = "__Host-haua_session";
-const MAX_SESSION_AGE = 60 * 60 * 24 * 30;
+const MAX_SESSION_AGE = 60 * 60 * 24 * 7;
 
 export function json(data, status = 200, extra = {}) {
   return new Response(JSON.stringify(data), {
@@ -34,8 +34,13 @@ function decode(value) {
   } catch { return null; }
 }
 export function sessionCookie(session) {
+  const issuedAt = Number(session?.issued_at);
+  const age = Math.floor(Date.now() / 1000) - issuedAt;
+  const remaining = Number.isFinite(issuedAt) && age >= 0
+    ? Math.max(0, MAX_SESSION_AGE - age)
+    : 0;
   const value = encode(session);
-  return `${COOKIE}=${value}; Path=/; Max-Age=${MAX_SESSION_AGE}; HttpOnly; Secure; SameSite=Strict`;
+  return `${COOKIE}=${value}; Path=/; Max-Age=${remaining}; HttpOnly; Secure; SameSite=Strict`;
 }
 export function clearSessionCookie() {
   return `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict`;
@@ -55,9 +60,14 @@ async function authFetch(url, key, token) {
 export async function getAdminContext(request, env) {
   const { url, key } = config(env);
   let session = readCookie(request);
-  if (!session?.access_token || !session?.refresh_token) return { error: "unauthorized" };
+  if (!session?.access_token || !session?.refresh_token) return { error: "unauthorized", clearCookie: clearSessionCookie() };
+  const now = Math.floor(Date.now() / 1000);
+  const issuedAt = Number(session.issued_at);
+  if (!Number.isInteger(issuedAt) || issuedAt > now + 60 || now - issuedAt >= MAX_SESSION_AGE) {
+    return { error: "unauthorized", clearCookie: clearSessionCookie() };
+  }
   let setCookie = null;
-  if (!session.expires_at || session.expires_at <= Math.floor(Date.now() / 1000) + 60) {
+  if (!session.expires_at || session.expires_at <= now + 60) {
     const refreshed = await fetch(`${url}/auth/v1/token?grant_type=refresh_token`, {
       method: "POST",
       headers: { apikey: key, "content-type": "application/json" },
@@ -65,7 +75,12 @@ export async function getAdminContext(request, env) {
     });
     if (!refreshed.ok) return { error: "unauthorized", clearCookie: clearSessionCookie() };
     const next = await refreshed.json();
-    session = { access_token: next.access_token, refresh_token: next.refresh_token, expires_at: next.expires_at || Math.floor(Date.now()/1000) + next.expires_in };
+    session = {
+      access_token: next.access_token,
+      refresh_token: next.refresh_token,
+      expires_at: next.expires_at || now + next.expires_in,
+      issued_at: issuedAt,
+    };
     setCookie = sessionCookie(session);
   }
   const userResponse = await authFetch(`${url}/auth/v1/user`, key, session.access_token);

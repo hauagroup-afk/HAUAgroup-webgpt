@@ -77,6 +77,14 @@ if (!orderSource.includes("const deliveryCents = 0;") || orderSource.includes("m
 
 if (!existsSync(join(root,"admin/admin.js")) || !existsSync(join(root,"admin/admin.css"))) failures.push("Missing external admin assets");
 
+// Admin sessions must have an absolute expiry that refresh cannot extend.
+const sessionSource = readFileSync(join(root, "functions/api/_utils.js"), "utf8");
+const loginSource = readFileSync(join(root, "functions/api/auth/login.js"), "utf8");
+for (const marker of ["issued_at", "now - issuedAt >= MAX_SESSION_AGE", "sessionCookie(session)"]) {
+  if (!sessionSource.includes(marker)) failures.push("Absolute admin session expiry invariant missing: " + marker);
+}
+if (!loginSource.includes("issued_at: now")) failures.push("Admin login does not initialize the absolute session age");
+
 if (failures.length) {
   for (const failure of failures) console.error("FAIL: " + failure);
   process.exit(1);
