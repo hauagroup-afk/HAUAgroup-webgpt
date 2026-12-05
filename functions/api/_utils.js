@@ -98,3 +98,27 @@ export async function supabaseRequest(context, path, options = {}) {
 export function validText(value, max) {
   return typeof value === "string" && value.trim().length > 0 && value.trim().length <= max;
 }
+
+export async function verifyTurnstile(request, env, token, action) {
+  const secret = env.TURNSTILE_SECRET_KEY;
+  if (!secret) return true;
+  if (typeof token !== "string" || token.length < 1 || token.length > 2048) return false;
+  try {
+    const form = new URLSearchParams({ secret, response: token });
+    const remoteIp = request.headers.get("CF-Connecting-IP");
+    if (remoteIp) form.set("remoteip", remoteIp);
+    const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: form.toString(),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok) return false;
+    const result = await response.json();
+    return result.success === true &&
+      result.hostname === new URL(request.url).hostname &&
+      result.action === action;
+  } catch {
+    return false;
+  }
+}

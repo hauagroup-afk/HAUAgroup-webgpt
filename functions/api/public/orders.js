@@ -1,4 +1,4 @@
-import { json, isSameOrigin, validText } from "../_utils.js";
+import { json, isSameOrigin, validText, verifyTurnstile } from "../_utils.js";
 
 const SLUGS = new Set(["lazeez", "rifa-aimans-attire", "ruhama-technology", "waha-agri"]);
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -22,7 +22,9 @@ export async function onRequestPost({ request, env }) {
   let body;
   try { body = await request.json(); } catch { return json({ error: "Invalid request." }, 400); }
   if (JSON.stringify(body).length > 32000) return json({ error: "Order request is too large." }, 413);
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "Invalid order details." }, 400);
   if (body.website) return json({ ok: true }, 201);
+  if (!(await verifyTurnstile(request, env, body.turnstileToken, "checkout"))) return json({ error: "Please complete the security check and try again." }, 403);
 
   const slug = body.company;
   if (!SLUGS.has(slug)) return json({ error: "Unknown company." }, 400);
@@ -138,24 +140,17 @@ export async function onRequestPost({ request, env }) {
       total: (totalCents / 100).toFixed(2)
     };
 
-    const orderResponse = await fetch(url + "/rest/v1/orders", {
+    const transactionResponse = await fetch(url + "/rest/v1/rpc/create_public_cod_order", {
       method: "POST",
       headers: headers(secretKey, { Prefer: "return=representation" }),
-      body: JSON.stringify(order)
+      body: JSON.stringify({ p_order: order, p_items: items })
     });
-    if (!orderResponse.ok) return json({ error: "Unable to create order. Please try again later." }, 502);
-    const created = (await orderResponse.json())[0];
-
-    const itemResponse = await fetch(url + "/rest/v1/order_items", {
-      method: "POST",
-      headers: headers(secretKey, { Prefer: "return=minimal" }),
-      body: JSON.stringify(items.map(item => ({ ...item, order_id: created.id })))
-    });
-    if (!itemResponse.ok) {
-      await fetch(url + "/rest/v1/orders?id=eq." + encodeURIComponent(created.id), {
-        method: "DELETE", headers: { apikey: secretKey }
-      });
-      return json({ error: "Unable to save order items. Please try again." }, 502);
+    if (!transactionResponse.ok) {
+      return json({ error: "Unable to create order. Please try again later." }, 502);
+    }
+    const created = await transactionResponse.json();
+    if (!created || typeof created !== "object" || !created.order_number) {
+      return json({ error: "Order service returned an invalid response." }, 502);
     }
 
     if (customerId) {
