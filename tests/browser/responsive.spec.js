@@ -75,7 +75,12 @@ test("admin sign-in and dashboard navigation work with isolated API fixtures", a
   await page.route("**/api/**", async route => {
     const url = new URL(route.request().url());
     let body = {};
-    if (url.pathname === "/api/auth/login") {
+    if (url.pathname === "/api/auth/me") {
+      // Start from a genuinely signed-out state; otherwise the generic 200 fixture
+      // makes the application treat an empty response as an existing session.
+      await route.fulfill({ status: 401, contentType: "application/json", body: JSON.stringify({ error: "unauthorized" }) });
+      return;
+    } else if (url.pathname === "/api/auth/login") {
       body = { profile: { display_name: "QA Admin", role: "super_admin" } };
     } else if (url.pathname === "/api/public/companies") {
       body = { companies: [] };
