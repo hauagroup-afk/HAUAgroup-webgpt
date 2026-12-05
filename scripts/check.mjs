@@ -20,7 +20,7 @@ for (const file of functionFiles) {
 }
 // Validate browser-side admin scripts as well as Pages Functions.
 for (const file of ["admin/admin.js", "admin/boot.js", "admin/reset-password.js", "main.js", "marketplace.js"]) {
-  try { execFileSync(process.execPath, ["--check", join(root, file.startsWith("admin/") ? "public/" + file : file)], { stdio: "pipe" }); }
+  try { execFileSync(process.execPath, ["--check", join(root, "public", file)], { stdio: "pipe" }); }
   catch (error) { failures.push("JavaScript syntax: " + file + " — " + (error.stderr?.toString() || error.message)); }
 }
 
