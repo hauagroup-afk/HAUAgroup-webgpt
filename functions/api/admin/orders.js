@@ -23,7 +23,7 @@ export async function onRequestPatch({request,env}){
  if(!isSameOrigin(request))return json({error:"Request origin rejected."},403);
  const parsed=await readBody(request);if(parsed.error)return json({error:parsed.error},parsed.status);
  const body=parsed.body;
- if(typeof body.id!=="string"||!UUID.test(body.id)||(!STATUSES.includes(body.order_status)&&!["pending","paid","failed","refunded"].includes(body.payment_status)))return json({error:"Invalid order update."},400);
+ if(typeof body.id!=="string"||!UUID.test(body.id)||(Boolean(body.order_status)===Boolean(body.payment_status))||(body.order_status&&!STATUSES.includes(body.order_status))||(body.payment_status&&!["pending","paid","failed","refunded"].includes(body.payment_status)))return json({error:"Invalid order update."},400);
  try{
   const ctx=await getAdminContext(request,env);
   if(ctx.error)return authResponse({error:ctx.error},ctx,ctx.error==="unauthorized"?401:403);
