@@ -45,10 +45,24 @@ test("public navigation, language switching, branch tabs and inquiry form work",
     contentType: "application/json",
     body: JSON.stringify({ products: [], categories: [], content: [] }),
   }));
-  await page.route("**/api/public/inquiries", route => route.fulfill({
+  let submittedInquiry = null;
+  await page.route("**/api/public/inquiries", route => {
+    submittedInquiry = JSON.parse(route.request().postData() || "{}");
+    return route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ ok: true }),
+    });
+  });
+  await page.route("**/api/public/security-config", route => route.fulfill({
     status: 200,
     contentType: "application/json",
-    body: JSON.stringify({ ok: true }),
+    body: JSON.stringify({ enabled: true, siteKey: "1x00000000000000000000AA" }),
+  }));
+  await page.route(/challenges\\.cloudflare\\.com\\/turnstile\\/v0\\/api\\.js/, route => route.fulfill({
+    status: 200,
+    contentType: "application/javascript",
+    body: "window.turnstile = { render: function(){ return 'qa-widget'; }, reset: function(){} };",
   }));
 
   await page.goto("/");
@@ -63,10 +77,12 @@ test("public navigation, language switching, branch tabs and inquiry form work",
   await expect(page.locator("#branchHero h1")).toContainText("Laziz Food");
   await page.getByRole("button", { name: /Information|معلومات/ }).click();
   await expect(page.locator(".inquiry-form")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => typeof window.turnstile === "object")).toBe(true);
   await page.locator('.inquiry-form input[name="name"]').fill("QA Test");
   await page.locator('.inquiry-form textarea[name="message"]').fill("Browser QA only");
   await page.locator(".inquiry-form button[type=submit]").click();
   await expect(page.locator(".inquiry-form .panel-status")).toContainText(/received|গ্রহণ|استلام/);
+  expect(submittedInquiry.turnstileToken).toBe("");
   await page.getByRole("button", { name: /Back to homepage|العودة/ }).click();
   await expect(page.locator("#home")).toHaveClass(/active/);
 });
