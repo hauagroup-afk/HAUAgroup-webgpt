@@ -1,4 +1,4 @@
-import { json, getAdminContext, authResponse, supabaseRequest } from "./_utils.js";
+import { json, getAdminContext, authResponse, supabaseRequest } from "../_utils.js";
 
 export async function onRequestGet({ request, env }) {
   try {
