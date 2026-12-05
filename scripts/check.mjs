@@ -51,6 +51,7 @@ const securityFiles = {
   "functions/api/auth/login.js": ["isSameOrigin", "Content-Length", "set-cookie"],
   "functions/api/public/orders.js": ["isSameOrigin", "SUPABASE_SECRET_KEY", "unit_price", "payment_method"],
   "functions/api/public/inquiries.js": ["isSameOrigin", "Content-Length"],
+  "functions/api/public/reviews.js": ["isSameOrigin", "Content-Length", "SUPABASE_SECRET_KEY", "order_status=eq.delivered", "status: \"pending\""],
   "functions/api/admin/content.js": ["isSameOrigin", "getAdminContext", "company_admin", "is_published"],
 };
 for (const [path, markers] of Object.entries(securityFiles)) {
