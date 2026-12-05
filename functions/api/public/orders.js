@@ -102,6 +102,13 @@ export async function onRequestPost({ request, env }) {
       return json({ error: "One or more products are unavailable or not yet priced." }, 400);
     }
 
+    const feeResponse = await fetch(url + "/rest/v1/site_content?company_id=eq." + encodeURIComponent(companyId) + "&content_key=eq.delivery%3Afee&is_published=eq.true&select=content&limit=1", { headers: { apikey: secretKey, Accept: "application/json" } });
+    if (!feeResponse.ok) return json({ error: "Unable to load delivery charge configuration." }, 502);
+    const feeRows = await feeResponse.json();
+    const feeAmount = feeRows[0]?.content?.amount;
+    const deliveryCents = feeAmount == null ? 0 : money(feeAmount);
+    if (deliveryCents === null || deliveryCents > 10000000) return json({ error: "Delivery charge configuration is invalid." }, 503);
+
     const items = products.map(product => {
       const quantity = quantities.get(product.id);
       const unitCents = money(product.unit_price);
@@ -115,8 +122,6 @@ export async function onRequestPost({ request, env }) {
       };
     });
     const subtotalCents = items.reduce((sum, item) => sum + money(item.line_total), 0);
-    // Until server-side shipping rules are configured, ignore client-supplied fees.
-    const deliveryCents = 0;
     const totalCents = subtotalCents + deliveryCents;
     if (totalCents > 1000000000) return json({ error: "Order total is too high." }, 400);
 

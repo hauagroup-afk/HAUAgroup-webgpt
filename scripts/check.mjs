@@ -69,10 +69,10 @@ else {
     if (!adminProductSource.includes(marker)) failures.push("Admin product validation invariant missing: " + marker);
   }
 }
-// Delivery fee is server-controlled, never accepted from the client payload.
+// Delivery fee is loaded from published server-side company settings, never accepted from the client payload.
 const orderSource = readFileSync(join(root, "functions/api/public/orders.js"), "utf8");
-if (!orderSource.includes("const deliveryCents = 0;") || orderSource.includes("money(body.delivery_fee)")) {
-  failures.push("Client-controlled delivery fee detected in order endpoint");
+if (!orderSource.includes("site_content?company_id=") || !orderSource.includes("content_key=eq.delivery%3Afee") || !orderSource.includes("const deliveryCents = feeAmount == null ? 0 : money(feeAmount);") || orderSource.includes("money(body.delivery_fee)")) {
+  failures.push("Delivery fee must come from the server-side published company setting");
 }
 
 if (!existsSync(join(root,"admin/admin.js")) || !existsSync(join(root,"admin/admin.css"))) failures.push("Missing external admin assets");
