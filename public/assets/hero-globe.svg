@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900"><defs>
+<radialGradient id="planet" cx="28%" cy="20%" r="78%"><stop stop-color="#fff8d7"/><stop offset=".08" stop-color="#f3d477"/><stop offset=".22" stop-color="#b98a36"/><stop offset=".42" stop-color="#185b32"/><stop offset=".72" stop-color="#07301a"/><stop offset="1" stop-color="#010b06"/></radialGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9cf"/><stop offset=".14" stop-color="#e9c35b"/><stop offset=".31" stop-color="#8d5a1d"/><stop offset=".48" stop-color="#fff0a4"/><stop offset=".65" stop-color="#bb862d"/><stop offset=".84" stop-color="#fff4b9"/><stop offset="1" stop-color="#a46a21"/></linearGradient>
+<linearGradient id="silk" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0a351a"/><stop offset=".24" stop-color="#b17c25"/><stop offset=".42" stop-color="#fff1a4"/><stop offset=".56" stop-color="#d9ad48"/><stop offset=".78" stop-color="#4a9b43"/><stop offset="1" stop-color="#f6d778"/></linearGradient>
+<radialGradient id="aura"><stop stop-color="#e9c65c" stop-opacity=".55"/><stop offset="1" stop-color="#e9c65c" stop-opacity="0"/></radialGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="17"/></filter><filter id="shine"><feGaussianBlur stdDeviation="4"/></filter><clipPath id="sphere"><circle cx="760" cy="365" r="290"/></clipPath></defs>
+<ellipse cx="760" cy="365" rx="390" ry="390" fill="url(#aura)" filter="url(#glow)"/>
+<circle cx="760" cy="365" r="290" fill="url(#planet)" stroke="#ffe49a" stroke-width="2" stroke-opacity=".75"/>
+<g clip-path="url(#sphere)">
+<!-- luminous continents -->
+<g fill="#e6c46e" stroke="#fff0ae" stroke-opacity=".35" stroke-width="2">
+<path d="M576 176l42-42 51 13 30 37-11 35-39 18-8 38-34 9-22-35-35-14z"/>
+<path d="M650 278l42-20 43 18 28 47-18 55-30 28-12 63-29 37-24-42-7-59-28-40 9-48z"/>
+<path d="M786 130l48-18 48 24 24 44-28 42-48 12-33-28-37-9z"/>
+<path d="M884 265l56-19 50 32 28 55-25 39-54 13-40-34-35-41z"/>
+<path d="M790 473l45-28 47 18 24 47-26 48-48 8-42-33z"/>
+</g>
+<g fill="none" stroke="#f4d989" stroke-opacity=".35" stroke-width="1.4"><ellipse cx="760" cy="365" rx="105" ry="290"/><ellipse cx="760" cy="365" rx="205" ry="290"/><ellipse cx="760" cy="365" rx="290" ry="125"/><ellipse cx="760" cy="365" rx="290" ry="215"/><path d="M470 365H1050M760 75V655"/></g>
+<circle cx="760" cy="365" r="290" fill="url(#aura)" opacity=".18"/>
+</g>
+<circle cx="650" cy="145" r="68" fill="#fff0a4" opacity=".25" filter="url(#glow)"/><circle cx="650" cy="145" r="6" fill="#fffbdc"/>
+<!-- orbit rings -->
+<g fill="none" stroke-linecap="round"><ellipse cx="760" cy="365" rx="385" ry="105" transform="rotate(-17 760 365)" stroke="#e4bb58" stroke-width="15" opacity=".2" filter="url(#glow)"/><ellipse cx="760" cy="365" rx="385" ry="105" transform="rotate(-17 760 365)" stroke="url(#gold)" stroke-width="7"/><ellipse cx="760" cy="365" rx="420" ry="145" transform="rotate(13 760 365)" stroke="url(#gold)" stroke-width="4"/><ellipse cx="760" cy="365" rx="340" ry="75" transform="rotate(29 760 365)" stroke="#fff0a2" stroke-width="2" opacity=".8"/></g>
+<!-- flowing gold and emerald silk across the lower hero -->
+<path d="M-80 670C220 410 455 500 670 570S1010 690 1300 360" fill="none" stroke="#e4b74d" stroke-width="52" opacity=".2" filter="url(#glow)"/>
+<path d="M-80 670C220 410 455 500 670 570S1010 690 1300 360" fill="none" stroke="url(#silk)" stroke-width="28"/>
+<path d="M-80 670C220 410 455 500 670 570S1010 690 1300 360" fill="none" stroke="#fff2b4" stroke-width="3" opacity=".9"/>
+<path d="M-100 760C250 550 490 620 700 680S1050 710 1300 530" fill="none" stroke="url(#gold)" stroke-width="11"/>
+<path d="M-90 290C220 520 500 540 720 460S1050 290 1300 180" fill="none" stroke="url(#silk)" stroke-width="12"/>
+<g fill="#fff3bd"><circle cx="390" cy="235" r="2.5"/><circle cx="480" cy="360" r="3"/><circle cx="1030" cy="210" r="3"/><circle cx="1100" cy="470" r="2"/><circle cx="580" cy="620" r="2"/></g>
+</svg>
