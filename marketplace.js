@@ -26,8 +26,8 @@
   toolbar.append(search,select);panel.append(toolbar);
   const grid=document.createElement("div");grid.className="catalogue-grid";panel.append(grid);
   const products=data.products||[];
-  const cartBar=null;
-  function cartUpdate(){return;}
+  const cartBar=document.createElement("div");cartBar.className="market-cartbar";cartBar.hidden=true;toolbar.after(cartBar);
+  function cartUpdate(){const count=cart.reduce((n,x)=>n+x.quantity,0);cartBar.replaceChildren();cartBar.hidden=count===0;if(!count)return;const summary=document.createElement("span");summary.textContent=w("cart")+": "+count+" "+w("units");const open=document.createElement("button");open.type="button";open.className="market-detail market-add";open.textContent=w("checkout");open.addEventListener("click",cartView);cartBar.append(summary,open);}
   function draw(){
    grid.replaceChildren();let term=search.value.trim().toLocaleLowerCase();
    let found=products.filter(p=>(!select.value||p.category_id===select.value)&&(!term||[val(p.name),val(p.summary),val(p.description),p.slug].join(" ").toLowerCase().includes(term)));
@@ -39,7 +39,7 @@
     card.append(media,h,desc);
     if(p.unit_price!=null){let pr=document.createElement("p");pr.className="market-price";pr.textContent=price(p);card.append(pr)}
     let detail=document.createElement("button");detail.className="market-detail";detail.textContent=currentLang==="bn"?"বিস্তারিত":"Details";detail.addEventListener("click",()=>details(p));card.append(detail);
-    
+    if(p.unit_price!=null&&Number(p.unit_price)>=0){let add=document.createElement("button");add.type="button";add.className="market-detail market-add";add.textContent=w("add");add.addEventListener("click",()=>{const existing=cart.find(x=>x.product_id===p.id);if(existing){if(existing.quantity<99)existing.quantity++;}else cart.push({product_id:p.id,product:p,quantity:1});cartUpdate();add.textContent=currentLang==="bn"?"যোগ হয়েছে ✓":"Added ✓";setTimeout(()=>{if(add.isConnected)add.textContent=w("add")},1100)});card.append(add)}
     grid.append(card)
    });cartUpdate();
   }
@@ -60,17 +60,18 @@
   modal.append(box);modal.addEventListener("click",e=>{if(e.target===modal)dismiss()});document.body.append(modal);document.addEventListener("keydown",onKey);close.focus();
  }
  function cartView(){
-  const modal=document.createElement("div");modal.className="market-modal";const box=document.createElement("section");box.className="market-modal-card";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");
+  document.querySelectorAll(".market-modal[data-cart-modal='true']").forEach(x=>x.remove());
+  const modal=document.createElement("div");modal.className="market-modal";modal.dataset.cartModal="true";const box=document.createElement("section");box.className="market-modal-card";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");
   const close=document.createElement("button");close.className="market-close";close.textContent="×";close.addEventListener("click",()=>modal.remove());const h=document.createElement("h2");h.textContent=w("cart");box.append(close,h);
   if(!cart.length){let p=document.createElement("p");p.textContent=w("empty");box.append(p)}else{
    const list=document.createElement("div");list.className="market-cartlist";let total=0;
-   cart.forEach(item=>{const row=document.createElement("div");row.className="market-cartitem";let title=document.createElement("strong");title.textContent=val(item.product.name);let qty=document.createElement("input");qty.type="number";qty.min="1";qty.max="99";qty.value=item.quantity;qty.setAttribute("aria-label","Quantity");qty.addEventListener("change",()=>{item.quantity=Math.max(1,Math.min(99,Number(qty.value)||1));cartView()});let subtotal=item.quantity*Number(item.product.unit_price);total+=subtotal;let amount=document.createElement("span");amount.textContent=subtotal.toLocaleString("en-BD",{minimumFractionDigits:2})+" BDT";let rm=document.createElement("button");rm.className="market-detail";rm.textContent="Remove";rm.addEventListener("click",()=>{cart=cart.filter(x=>x.product_id!==item.product_id);cartView()});row.append(title,qty,amount,rm);list.append(row)});box.append(list);
+   cart.forEach(item=>{const row=document.createElement("div");row.className="market-cartitem";let title=document.createElement("strong");title.textContent=val(item.product.name);let qty=document.createElement("input");qty.type="number";qty.min="1";qty.max="99";qty.value=item.quantity;qty.setAttribute("aria-label","Quantity");qty.addEventListener("change",()=>{item.quantity=Math.max(1,Math.min(99,Number(qty.value)||1));cartUpdate();cartView()});let subtotal=item.quantity*Number(item.product.unit_price);total+=subtotal;let amount=document.createElement("span");amount.textContent=subtotal.toLocaleString("en-BD",{minimumFractionDigits:2})+" BDT";let rm=document.createElement("button");rm.className="market-detail";rm.textContent="Remove";rm.addEventListener("click",()=>{cart=cart.filter(x=>x.product_id!==item.product_id);cartUpdate();cartView()});row.append(title,qty,amount,rm);list.append(row)});box.append(list);
    let sum=document.createElement("p");sum.className="market-price";sum.textContent="Subtotal: "+total.toLocaleString("en-BD",{minimumFractionDigits:2})+" BDT";box.append(sum);
    const form=document.createElement("form");form.className="market-checkout";
    function field(label,type,name,required=true){let l=document.createElement("label");l.textContent=label;let i=document.createElement(type==="textarea"?"textarea":"input");if(type!=="textarea")i.type=type;i.name=name;i.required=required;i.maxLength=type==="textarea"?1000:300;l.append(i);form.append(l)}
    field(w("name"),"text","name");field(w("phone"),"tel","phone");field(w("email"),"email","email",false);field(w("address"),"textarea","address");field(w("city"),"text","city");field(w("note"),"textarea","note",false);
    let submit=document.createElement("button");submit.className="market-detail market-add";submit.textContent=w("submit");form.append(submit);let status=document.createElement("p");status.setAttribute("aria-live","polite");form.append(status);
-   form.addEventListener("submit",async e=>{e.preventDefault();submit.disabled=true;status.textContent=currentLang==="bn"?"অর্ডার পাঠানো হচ্ছে…":"Submitting…";const fd=new FormData(form);let payload={company:slugMap[currentBranch],customer:{name:fd.get("name"),phone:fd.get("phone"),email:fd.get("email")||"",address:{street:fd.get("address"),city:fd.get("city")}},items:cart.map(x=>({product_id:x.product_id,quantity:x.quantity})),note:fd.get("note")||""};try{const response=await fetch("/api/public/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});let result=await response.json();if(!response.ok)throw new Error(result.error||"Order failed");status.textContent=w("thanks")+(result.order?.order_number||"");cart=[];submit.disabled=true; }catch(err){status.textContent=err.message||"Order failed";submit.disabled=false}});
+   form.addEventListener("submit",async e=>{e.preventDefault();submit.disabled=true;status.textContent=currentLang==="bn"?"অর্ডার পাঠানো হচ্ছে…":"Submitting…";const fd=new FormData(form);let payload={company:slugMap[currentBranch],customer:{name:fd.get("name"),phone:fd.get("phone"),email:fd.get("email")||"",address:{street:fd.get("address"),city:fd.get("city")}},items:cart.map(x=>({product_id:x.product_id,quantity:x.quantity})),note:fd.get("note")||""};try{const response=await fetch("/api/public/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});let result=await response.json();if(!response.ok)throw new Error(result.error||"Order failed");status.textContent=w("thanks")+(result.order?.order_number||"");cart=[];cartUpdate();submit.disabled=true;form.reset(); }catch(err){status.textContent=err.message||"Order failed";submit.disabled=false}});
    box.append(form);
   }
   modal.append(box);modal.addEventListener("click",e=>{if(e.target===modal)modal.remove()});document.body.append(modal);
