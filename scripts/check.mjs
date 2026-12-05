@@ -46,6 +46,9 @@ for (const page of pages) {
   }
 }
 
+// Public diagnostic endpoint must not be present; configuration diagnostics belong in authenticated admin tools.
+if (existsSync(join(root, "functions/api/auth/diagnostic.js"))) failures.push("Unauthenticated diagnostic endpoint must be removed");
+
 // Basic security invariants for public endpoints.
 const securityFiles = {
   "functions/api/auth/login.js": ["isSameOrigin", "Content-Length", "set-cookie"],
