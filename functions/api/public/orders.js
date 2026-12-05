@@ -1,4 +1,4 @@
-import { json, isSameOrigin, validText } from "../_utils.js";
+import { json, isSameOrigin, validText, verifyTurnstile } from "../_utils.js";
 
 const SLUGS = new Set(["lazeez", "rifa-aimans-attire", "ruhama-technology", "waha-agri"]);
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -24,6 +24,7 @@ export async function onRequestPost({ request, env }) {
   if (JSON.stringify(body).length > 32000) return json({ error: "Order request is too large." }, 413);
   if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "Invalid order details." }, 400);
   if (body.website) return json({ ok: true }, 201);
+  if (!(await verifyTurnstile(request, env, body.turnstileToken, "checkout"))) return json({ error: "Please complete the security check and try again." }, 403);
 
   const slug = body.company;
   if (!SLUGS.has(slug)) return json({ error: "Unknown company." }, 400);

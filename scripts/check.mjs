@@ -19,7 +19,7 @@ for (const file of functionFiles) {
   catch (error) { failures.push("JavaScript syntax: " + relative(root, file) + " — " + (error.stderr?.toString() || error.message)); }
 }
 // Validate browser-side admin scripts as well as Pages Functions.
-for (const file of ["admin/admin.js", "admin/boot.js", "admin/reset-password.js", "main.js", "marketplace.js"]) {
+for (const file of ["admin/admin.js", "admin/boot.js", "admin/reset-password.js", "main.js", "marketplace.js", "security.js"]) {
   try { execFileSync(process.execPath, ["--check", join(root, "public", file)], { stdio: "pipe" }); }
   catch (error) { failures.push("JavaScript syntax: " + file + " — " + (error.stderr?.toString() || error.message)); }
 }
@@ -49,8 +49,8 @@ for (const page of pages) {
 // Basic security invariants for public endpoints.
 const securityFiles = {
   "functions/api/auth/login.js": ["isSameOrigin", "Content-Length", "set-cookie"],
-  "functions/api/public/orders.js": ["isSameOrigin", "SUPABASE_SECRET_KEY", "unit_price", "payment_method", "rpc/create_public_cod_order", "body.website"],
-  "functions/api/public/inquiries.js": ["isSameOrigin", "Content-Length", "body.website"],
+  "functions/api/public/orders.js": ["isSameOrigin", "SUPABASE_SECRET_KEY", "unit_price", "payment_method", "rpc/create_public_cod_order", "body.website", "verifyTurnstile", "checkout"],
+  "functions/api/public/inquiries.js": ["isSameOrigin", "Content-Length", "body.website", "verifyTurnstile", "contact"],
   "functions/api/admin/content.js": ["isSameOrigin", "getAdminContext", "company_admin", "is_published"],
 };
 for (const [path, markers] of Object.entries(securityFiles)) {
@@ -87,6 +87,9 @@ else {
   }
 }
 if (!existsSync(join(root,"public/admin/admin.js")) || !existsSync(join(root,"public/admin/admin.css"))) failures.push("Missing external admin assets");
+if (!existsSync(join(root,"functions/api/public/security-config.js"))) failures.push("Missing public Turnstile configuration endpoint");
+const turnstileHelper = readFileSync(join(root, "public/security.js"), "utf8");
+for (const marker of ["turnstile/v0/api.js?render=explicit", "siteKey", "callback", "expired-callback"]) if (!turnstileHelper.includes(marker)) failures.push("Turnstile client invariant missing: " + marker);
 const wrangler = readFileSync(join(root, "wrangler.toml"), "utf8");
 if (!wrangler.includes("pages_build_output_dir = \"public\"")) failures.push("Cloudflare Pages output must be public/");
 

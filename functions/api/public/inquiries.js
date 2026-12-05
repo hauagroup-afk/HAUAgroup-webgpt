@@ -1,4 +1,4 @@
-import { json, isSameOrigin, validText } from "../_utils.js";
+import { json, isSameOrigin, validText, verifyTurnstile } from "../_utils.js";
 const SLUGS=new Set(["lazeez","rifa-aimans-attire","ruhama-technology","waha-agri"]);
 export async function onRequestPost({request,env}) {
   if(!isSameOrigin(request)) return json({error:"Request origin rejected."},403);
@@ -8,6 +8,7 @@ export async function onRequestPost({request,env}) {
   if(JSON.stringify(body).length>16000) return json({error:"Inquiry request is too large."},413);
   if(!body||typeof body!=="object"||Array.isArray(body)) return json({error:"Invalid inquiry details."},400);
   if(body.website) return json({ok:true});
+  if (!(await verifyTurnstile(request, env, body.turnstileToken, "contact"))) return json({error:"Please complete the security check and try again."},403);
   if(!validText(body.name,120)||!validText(body.message,4000)) return json({error:"Name and message are required."},400);
   if(body.email && (typeof body.email!=="string"||body.email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email))) return json({error:"Enter a valid email address."},400);
   if(body.phone && (typeof body.phone!=="string"||body.phone.length>40)) return json({error:"Phone number is too long."},400);
