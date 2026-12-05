@@ -20,13 +20,13 @@ for (const file of functionFiles) {
 }
 // Validate browser-side admin scripts as well as Pages Functions.
 for (const file of ["admin/admin.js", "admin/boot.js", "admin/reset-password.js", "main.js", "marketplace.js"]) {
-  try { execFileSync(process.execPath, ["--check", join(root, file)], { stdio: "pipe" }); }
+  try { execFileSync(process.execPath, ["--check", join(root, file.startsWith("admin/") ? "public/" + file : file)], { stdio: "pipe" }); }
   catch (error) { failures.push("JavaScript syntax: " + file + " — " + (error.stderr?.toString() || error.message)); }
 }
 
-const pages = ["index.html", "admin/index.html"];
+const pages = ["public/index.html", "public/admin/index.html"];
 const headers = readFileSync(join(root, "_headers"), "utf8");
-const adminHtml = readFileSync(join(root, "admin/index.html"), "utf8");
+const adminHtml = readFileSync(join(root, "public/admin/index.html"), "utf8");
 if (adminHtml.includes("\\\\n")) failures.push("Literal escaped newline sequences found in admin HTML");
 const middleware = readFileSync(join(root, "functions/_middleware.js"), "utf8");
 for (const page of pages) {
@@ -36,7 +36,7 @@ for (const page of pages) {
   if (/\sstyle\s*=/.test(html)) failures.push("Inline style attribute found in " + page);
   for (const match of html.matchAll(/(?:src|href)=["']([^"']+\.(?:png|webp|jpg|jpeg))["']/gi)) {
     const asset = match[1].replace(/^\//, "");
-    if (!existsSync(join(root, asset))) failures.push("Missing asset referenced by " + page + ": " + asset);
+    if (!existsSync(join(root, "public", asset))) failures.push("Missing asset referenced by " + page + ": " + asset);
   }
   for (const tag of ["style", "script"]) {
     for (const match of html.matchAll(new RegExp("<" + tag + ">([\\s\\S]*?)<\\/" + tag + ">", "gi"))) {
@@ -75,7 +75,7 @@ if (!orderSource.includes("site_content?company_id=") || !orderSource.includes("
   failures.push("Delivery fee must come from the server-side published company setting");
 }
 
-if (!existsSync(join(root,"admin/admin.js")) || !existsSync(join(root,"admin/admin.css"))) failures.push("Missing external admin assets");
+if (!existsSync(join(root,"public/admin/admin.js")) || !existsSync(join(root,"public/admin/admin.css"))) failures.push("Missing external admin assets");
 
 if (failures.length) {
   for (const failure of failures) console.error("FAIL: " + failure);
