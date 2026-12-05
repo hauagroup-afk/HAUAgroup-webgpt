@@ -49,7 +49,7 @@ for (const page of pages) {
 // Basic security invariants for public endpoints.
 const securityFiles = {
   "functions/api/auth/login.js": ["isSameOrigin", "Content-Length", "set-cookie"],
-  "functions/api/public/orders.js": ["isSameOrigin", "SUPABASE_SECRET_KEY", "unit_price", "payment_method"],
+  "functions/api/public/orders.js": ["isSameOrigin", "SUPABASE_SECRET_KEY", "unit_price", "payment_method", "rpc/create_public_cod_order"],
   "functions/api/public/inquiries.js": ["isSameOrigin", "Content-Length"],
   "functions/api/admin/content.js": ["isSameOrigin", "getAdminContext", "company_admin", "is_published"],
 };
@@ -74,6 +74,8 @@ const orderSource = readFileSync(join(root, "functions/api/public/orders.js"), "
 if (!orderSource.includes("const deliveryCents = 0;") || orderSource.includes("money(body.delivery_fee)")) {
   failures.push("Client-controlled delivery fee detected in order endpoint");
 }
+
+if (orderSource.includes("/rest/v1/order_items") || orderSource.includes("/rest/v1/orders")) failures.push("Order endpoint must use the atomic order RPC, not split REST writes");
 
 if (!existsSync(join(root,"admin/admin.js")) || !existsSync(join(root,"admin/admin.css"))) failures.push("Missing external admin assets");
 
