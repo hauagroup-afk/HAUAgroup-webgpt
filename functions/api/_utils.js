@@ -1,5 +1,5 @@
 const COOKIE = "__Host-haua_session";
-const MAX_SESSION_AGE = 60 * 60 * 24 * 30;
+const MAX_SESSION_AGE = 60 * 60 * 24 * 7;
 
 export function json(data, status = 200, extra = {}) {
   return new Response(JSON.stringify(data), {
