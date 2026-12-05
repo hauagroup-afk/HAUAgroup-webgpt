@@ -76,6 +76,14 @@ if (!orderSource.includes("const deliveryCents = 0;") || orderSource.includes("m
 }
 
 if (orderSource.includes("/rest/v1/order_items") || orderSource.includes("/rest/v1/orders")) failures.push("Order endpoint must use the atomic order RPC, not split REST writes");
+const orderMigrationPath = "supabase/migrations/20261205060000_atomic_public_cod_order.sql";
+if (!existsSync(join(root, orderMigrationPath))) failures.push("Missing atomic COD order migration");
+else {
+  const migration = readFileSync(join(root, orderMigrationPath), "utf8");
+  for (const marker of ["security definer", "set search_path = pg_catalog", "revoke all", "from anon", "from authenticated", "to service_role", "insert into public.orders", "insert into public.order_items"]) {
+    if (!migration.toLowerCase().includes(marker.toLowerCase())) failures.push("Atomic order migration security invariant missing: " + marker);
+  }
+}
 
 if (!existsSync(join(root,"admin/admin.js")) || !existsSync(join(root,"admin/admin.css"))) failures.push("Missing external admin assets");
 

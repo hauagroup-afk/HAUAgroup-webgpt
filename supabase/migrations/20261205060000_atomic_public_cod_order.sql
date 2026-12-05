@@ -7,7 +7,7 @@ create or replace function public.create_public_cod_order(
 returns jsonb
 language plpgsql
 security definer
-set search_path = pg_catalog, public
+set search_path = pg_catalog
 as $function$
 declare
   v_order public.orders%rowtype;
