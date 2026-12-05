@@ -62,7 +62,7 @@ test("public navigation, language switching, branch tabs and inquiry form work",
   await page.route(/challenges\\.cloudflare\\.com\\/turnstile\\/v0\\/api\\.js/, route => route.fulfill({
     status: 200,
     contentType: "application/javascript",
-    body: "window.turnstile = { render: function(){ return 'qa-widget'; }, reset: function(){} };",
+    body: "window.turnstile = { render: function(el, options){ options.callback('qa-turnstile-token'); return 'qa-widget'; }, reset: function(){} };",
   }));
 
   await page.goto("/");
@@ -82,7 +82,7 @@ test("public navigation, language switching, branch tabs and inquiry form work",
   await page.locator('.inquiry-form textarea[name="message"]').fill("Browser QA only");
   await page.locator(".inquiry-form button[type=submit]").click();
   await expect(page.locator(".inquiry-form .panel-status")).toContainText(/received|গ্রহণ|استلام/);
-  expect(submittedInquiry.turnstileToken).toBe("");
+  expect(submittedInquiry.turnstileToken).toBe("qa-turnstile-token");
   await page.getByRole("button", { name: /Back to homepage|العودة/ }).click();
   await expect(page.locator("#home")).toHaveClass(/active/);
 });
