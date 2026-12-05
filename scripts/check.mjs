@@ -26,6 +26,7 @@ for (const file of ["admin/admin.js", "admin/boot.js", "admin/reset-password.js"
 
 const pages = ["public/index.html", "public/admin/index.html"];
 const headers = readFileSync(join(root, "public", "_headers"), "utf8");
+if (!headers.includes("https://challenges.cloudflare.com") || !headers.includes("frame-src")) failures.push("Turnstile host must be allowed by the Content Security Policy");
 const adminHtml = readFileSync(join(root, "public", "admin/index.html"), "utf8");
 if (adminHtml.includes("\\\\n")) failures.push("Literal escaped newline sequences found in admin HTML");
 const middleware = readFileSync(join(root, "functions/_middleware.js"), "utf8");
