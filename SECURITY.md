@@ -1,4 +1,4 @@
-# Security policy — HAUA GROUP
+# Security notes
 
 ## Access model
 - Public visitors can read active company profiles, active categories, published products, and published site content.
@@ -11,7 +11,7 @@
 - The browser uses only the Supabase project URL and publishable key.
 - Server-side Cloudflare Pages Functions use the Supabase secret key for privileged guest-order operations. It must exist only as the `SUPABASE_SECRET_KEY` Pages secret and must never be sent to browsers, committed, or printed in logs.
 - Admin access and refresh tokens are stored in a Secure, HttpOnly, SameSite=Strict, host-only cookie named `__Host-haua_session`.
-- The session cookie lifetime is limited to 7 days; expired access tokens are refreshed server-side when possible.
+- Admin sessions have an absolute seven-day lifetime from login. Refreshing an access token does not extend that deadline.
 - Mutating browser requests require a same-origin Origin header.
 - API responses are marked private/no-store.
 
