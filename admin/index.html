@@ -19,7 +19,7 @@
 <section id="dashboard" class="hidden">
  <div class="row"><div><div class="eyebrow">HAUA GROUP · CONTROL CENTRE</div><h1 class="heading">Administration</h1><p id="profileLabel" class="muted"></p></div><button id="logout" class="secondary" type="button">Sign out</button></div>
  <div class="notice">Your access is limited by your administrator role and the database row-level security policies. Never share your password or leave this session open on a shared device.</div>
- <div class="tabs"><button class="active" data-tab="products" type="button">পণ্য</button><button data-tab="partners" type="button">Partners · Investors</button><button data-tab="inquiries" type="button">Inquiries</button><button data-tab="orders" type="button">Orders</button><button data-tab="content" type="button">Apps · Ads · Content</button><button data-tab="reviews" type="button">Reviews</button><button data-tab="settings" type="button">Settings</button></div>
+ <div class="tabs"><button class="active" data-tab="products" type="button">পণ্য</button><button data-tab="partners" type="button">Partners · Investors</button><button data-tab="inquiries" type="button">Inquiries</button><button data-tab="orders" type="button">Orders</button><button data-tab="content" type="button">Apps · Ads · Content</button><button data-tab="reviews" type="button">Reviews</button><button data-tab="audit" type="button">Audit Log</button><button data-tab="settings" type="button">Settings</button></div>
  <section id="productsPanel" class="card">
   <div class="row"><h2 class="heading small-heading">Product catalogue</h2><button id="reloadProducts" class="secondary" type="button">Refresh</button></div>
   <form id="productForm">
@@ -52,6 +52,7 @@
  </section>
  <section id="settingsPanel" class="card hidden"><h2 class="heading small-heading">Admin settings</h2><p class="muted">Secure admin account · company access is role-limited.</p><div class="settings-grid"><div class="settings-card"><b>Account & access</b><p>Profile: <span id="settingsProfile"></span></p><p>Reset your password securely using the email flow.</p><p><a href="/admin/reset-password.html">Password recovery instructions</a></p><p>Use sign out on shared devices.</p></div><div class="settings-card"><b>Media rules</b><p>Images 12 MB each · Video 100 MB · Gallery upload.</p><p>Uploads are admin-only; public viewing is enabled for published media.</p></div><div class="settings-card"><b>Partner pipeline</b><p>New · Contacted · Negotiation · Approved · Active · Closed</p><p>Follow-up dates, agreed amount, document link and ledger entries.</p></div></div></section>
  <section id="reviewsPanel" class="card hidden"><div class="row"><h2 class="heading small-heading">Product reviews · moderation</h2><button id="reloadReviews" class="secondary" type="button">Refresh</button></div><div id="reviewsList" class="list"></div></section>
+ <section id="auditLogsPanel" class="card hidden"><div class="row"><h2 class="heading small-heading">Administrator Audit Log</h2><button id="reloadAuditLogs" class="secondary" type="button">Refresh</button></div><p class="muted">Immutable database history for administrator changes. Sensitive customer fields and field values are not stored here.</p><div id="auditLogsList" class="list"></div></section>
  </section>
 </section>
 </main>
