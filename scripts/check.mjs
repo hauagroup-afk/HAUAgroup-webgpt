@@ -77,7 +77,7 @@ if (!orderSource.includes("const deliveryCents = 0;") || orderSource.includes("m
 
 if (!existsSync(join(root,"public/admin/admin.js")) || !existsSync(join(root,"public/admin/admin.css"))) failures.push("Missing external admin assets");
 const wrangler = readFileSync(join(root, "wrangler.toml"), "utf8");
-if (!/pages_build_output_dir\\s*=\\s*"public"/.test(wrangler)) failures.push("Cloudflare Pages output must be public/");
+if (!wrangler.includes("pages_build_output_dir = \"public\"")) failures.push("Cloudflare Pages output must be public/");
 
 if (failures.length) {
   for (const failure of failures) console.error("FAIL: " + failure);
