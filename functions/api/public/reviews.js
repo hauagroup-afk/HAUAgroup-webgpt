@@ -4,7 +4,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-
 const MAX_BODY = 5000;
 
 function baseUrl(env) {
-  return (env.SUPABASE_URL || "").replace(/\\/$/, "");
+  return (env.SUPABASE_URL || "").replace(/\/$/, "");
 }
 
 export async function onRequestGet({ request, env }) {
@@ -51,7 +51,7 @@ export async function onRequestPost({ request, env }) {
   ) return json({ error: "Enter a valid rating and review." }, 400);
 
   const authorization = request.headers.get("Authorization") || "";
-  const token = authorization.match(/^Bearer\\s+(.+)$/i);
+  const token = authorization.match(/^Bearer\s+(.+)$/i);
   if (!token) return json({ error: "Sign in to submit a review." }, 401);
 
   const url = baseUrl(env);
