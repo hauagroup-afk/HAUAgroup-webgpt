@@ -59,7 +59,7 @@ test("public navigation, language switching, branch tabs and inquiry form work",
     contentType: "application/json",
     body: JSON.stringify({ enabled: true, siteKey: "1x00000000000000000000AA" }),
   }));
-  await page.route(/challenges\\.cloudflare\\.com\\/turnstile\\/v0\\/api\\.js/, route => route.fulfill({
+  await page.route(/challenges\.cloudflare\.com\/turnstile\/v0\/api\.js/, route => route.fulfill({
     status: 200,
     contentType: "application/javascript",
     body: "window.turnstile = { render: function(el, options){ options.callback('qa-turnstile-token'); return 'qa-widget'; }, reset: function(){} };",
