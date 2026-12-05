@@ -49,8 +49,8 @@ for (const page of pages) {
 // Basic security invariants for public endpoints.
 const securityFiles = {
   "functions/api/auth/login.js": ["isSameOrigin", "Content-Length", "set-cookie"],
-  "functions/api/public/orders.js": ["isSameOrigin", "SUPABASE_SECRET_KEY", "unit_price", "payment_method", "rpc/create_public_cod_order"],
-  "functions/api/public/inquiries.js": ["isSameOrigin", "Content-Length"],
+  "functions/api/public/orders.js": ["isSameOrigin", "SUPABASE_SECRET_KEY", "unit_price", "payment_method", "rpc/create_public_cod_order", "body.website"],
+  "functions/api/public/inquiries.js": ["isSameOrigin", "Content-Length", "body.website"],
   "functions/api/admin/content.js": ["isSameOrigin", "getAdminContext", "company_admin", "is_published"],
 };
 for (const [path, markers] of Object.entries(securityFiles)) {
@@ -71,6 +71,8 @@ else {
 }
 // Delivery fee is server-controlled, never accepted from the client payload.
 const orderSource = readFileSync(join(root, "functions/api/public/orders.js"), "utf8");
+const checkoutSource = readFileSync(join(root, "public/marketplace.js"), "utf8");
+if (!checkoutSource.includes("honey.name=\"website\"") || !checkoutSource.includes("website:fd.get(\"website\")")) failures.push("COD checkout honeypot must be submitted to the API");
 if (!orderSource.includes("const deliveryCents = 0;") || orderSource.includes("money(body.delivery_fee)")) {
   failures.push("Client-controlled delivery fee detected in order endpoint");
 }
