@@ -60,8 +60,7 @@ declare
   v_columns text[];
 begin
   if v_actor_id is null then
-    if tg_op = 'DELETE' then return old; end if;
-    return new;
+    return coalesce(new, old);
   end if;
 
   select p.id, p.display_name, p.role, p.company_id, p.is_active
@@ -71,8 +70,7 @@ begin
 
   if not found or not v_profile.is_active
      or v_profile.role not in ('group_admin','company_admin') then
-    if tg_op = 'DELETE' then return old; end if;
-    return new;
+    return coalesce(new, old);
   end if;
 
   if tg_op = 'DELETE' then
@@ -93,8 +91,7 @@ begin
 
   if v_profile.role = 'company_admin'
      and (v_company_id is null or v_company_id <> v_profile.company_id) then
-    if tg_op = 'DELETE' then return old; end if;
-    return new;
+    return coalesce(new, old);
   end if;
 
   v_entity_id := coalesce(v_row->>'id', v_old->>'id', 'unknown');
@@ -138,8 +135,7 @@ begin
     jsonb_build_object('changed_columns', v_columns)
   );
 
-  if tg_op = 'DELETE' then return old; end if;
-    return new;
+  return coalesce(new, old);
 end;
 $$;
 

@@ -92,7 +92,7 @@ else {
     if (!sql.toLowerCase().includes(marker.toLowerCase())) failures.push("Audit log migration invariant missing: " + marker);
   }
 }
-if (!readFileSync(join(root, "admin/index.html"), "utf8").includes('id="auditLogsPanel"')) failures.push("Admin audit log panel is missing");
+if (!readFileSync(join(root, "admin/index.html"), "utf8").includes('id="auditLogsPanel"')) failures.push("Admin audit log panel is missing`);
 
 
 if (failures.length) {
